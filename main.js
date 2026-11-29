@@ -45,7 +45,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     nodes = []; runners = []; flares.clear();
-    const gap = W < 640 ? 37 : 44;
+    const gap = W < 640 ? 82 : 98;
     const jit = Math.round(gap * 0.24);
     rows = Math.floor(H / gap) + 1;
     cols = Math.floor(W / gap) + 1;
@@ -61,7 +61,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
           ph: Math.random() * Math.PI * 2
         });
       }
-    const n = Math.max(12, Math.min(34, Math.round(W * H / 40000)));
+    const n = Math.max(3, Math.min(10, Math.round(W * H / 190000)));
     for (let k = 0; k < n; k++) runners.push(spawn());
   }
 
@@ -128,7 +128,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
       const fl = f ? Math.max(0, 1 - (t - f.start) / f.dur) : 0;
       const near = pointerIn ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / 170) : 0;
       const glow = Math.max(fl * 0.6, near * 0.8);
-      const base = 0.16 + 0.08 * Math.sin(t / 1300 + n.ph);
+      const base = 0.13 + 0.07 * Math.sin(t / 1300 + n.ph);
       const a = Math.max(base, glow);
       ctx.fillStyle = glow > 0.04 ? 'rgba(' + GREEN + ',' + a + ')' : 'rgba(' + SLATE + ',' + Math.min(1, a) + ')';
       ctx.beginPath();
