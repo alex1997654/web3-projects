@@ -89,6 +89,29 @@ h2 { font-size: 1.5rem; margin: 0; letter-spacing: -.01em; }
 h2 .count { font-family: var(--mono); font-size: .85rem; color: var(--muted); margin-left: .6rem; }
 .sec-head p { margin: .5rem 0 0; }
 
+/* project cards with image */
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+.proj {
+  background: linear-gradient(180deg, var(--panel), var(--bg-2));
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden; display: flex; flex-direction: column;
+  margin-bottom: 0;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.proj:hover { border-color: #2c3a4d; transform: translateY(-2px); }
+.proj-img { aspect-ratio: 16/10; overflow: hidden; border-bottom: 1px solid var(--border); background: #0d1420; }
+.proj-img img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .25s ease; }
+.proj:hover .proj-img img { transform: scale(1.02); }
+.proj-body { padding: 1.3rem 1.5rem 1.45rem; display: flex; flex-direction: column; gap: .7rem; flex: 1; }
+.proj-body h3 { margin: 0; font-size: 1.15rem; }
+.proj-body .desc { margin: 0; }
+.proj .card-links { margin-top: auto; }
+.about-body { color: var(--muted); max-width: 47rem; font-size: 1.04rem; }
+.about-body p { margin: 0 0 1rem; }
+.about-stack { margin-top: 1.3rem; }
+@media (max-width: 880px) { .projects-grid { grid-template-columns: 1fr; } }
+
 .card {
   background: linear-gradient(180deg, var(--panel), var(--bg-2));
   border: 1px solid var(--border);

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solana Rust Developer — Praxis and Selected Work</title>
-  <meta name="description" content="Praxis, an automated trading system on Solana built by one person: real-time Geyser ingestion, GPU strategy evaluation, tiered wallet execution, a self-tuning loop. Plus Anchor programs and infrastructure with live devnet deployments.">
+  <title>Alex — Solana and Rust Developer</title>
+  <meta name="description" content="Solana and Rust developer. I build trading systems, on-chain programs, and real-time infrastructure, and I run what I build. Live trading system on mainnet, Anchor programs on devnet you can verify yourself.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Cpath d='M4 5h8l-2.5 2.5H4zM4 8.5h5.5L7 11H4z' fill='%2314f195'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,26 +15,20 @@
   <nav id="nav">
     <span class="mark">sol<span class="mark-dim">/</span>rust</span>
     <div class="links">
-      <a href="./praxis/">Praxis</a>
-      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <a class="gh" href="https://github.com/alex1997654/web3-projects">GitHub</a>
+      <a class="gh" href="https://github.com/alex1997654">GitHub</a>
     </div>
   </nav>
 
   <header class="hero">
-    <p class="kicker reveal">The main thing I build</p>
-    <h1 class="reveal">Praxis, an automated trading system on <span class="grad">Solana</span>.</h1>
-    <p class="lede reveal">It watches the chain in real time over a Geyser gRPC feed, decodes every protocol event, and scores thousands of strategy seats per second on a GPU. Winning seats trade real capital through a tiered wallet system: hot wallets trade, relays stage funds, a cold vault holds the reserve, and rotation moves keys and SOL between tiers on a schedule. A tuning loop studies live results and publishes better parameters straight to the running system. One person built it, operates it, and has carried live capital on it since 2026.</p>
-    <ul class="tags reveal hero-tags">
-      <li>26-crate Rust workspace</li>
-      <li>~640k lines of Rust</li>
-      <li>GPU decision kernel</li>
-      <li>live since 2026</li>
-    </ul>
+    <p class="kicker reveal">Solana · Rust · systems</p>
+    <h1 class="reveal">Hello, I'm <span class="grad">Alex</span>.</h1>
+    <p class="lede reveal">I'm a Solana and Rust developer. I build trading systems, on-chain programs, and the real-time infrastructure in between, and I run what I build.</p>
     <div class="hero-cta reveal">
-      <a class="btn primary" href="./praxis/">See it working</a>
-      <a class="btn ghost" href="#work">See the example work</a>
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn ghost" href="https://github.com/alex1997654">GitHub</a>
       <span class="live-badge" id="devnet-badge" title="Portfolio devnet payer, live balance from a public RPC">
         <span class="dot" id="devnet-dot"></span><span id="devnet-text">checking devnet…</span>
       </span>
@@ -42,78 +36,121 @@
   </header>
 
   <main>
-    <section id="work">
+    <section id="about">
       <div class="sec-head reveal">
-        <h2>Selected work <span class="count">04</span></h2>
-        <p class="muted">Case studies, not screenshots. Each card carries the devnet program ID where one exists.</p>
+        <h2>About <span class="count">01</span></h2>
+      </div>
+      <div class="about-body reveal">
+        <p>I work at the systems level. The math gets worked out on paper before it becomes Rust. Backtest and live run the same kernel code. Anything that carries capital gets watched, measured, and hardened after its first real incident. Since 2026 I've been designing, building, and operating a live trading system on Solana mainnet by myself: it ingests the chain over Geyser gRPC, scores strategy seats on the GPU, and executes through a tiered wallet system.</p>
+        <p>The projects below are the public side of that work. The Anchor programs are deployed on devnet with their program IDs printed on the card, so you can verify them yourself, in a terminal, right now.</p>
+        <ul class="tags about-stack">
+          <li>Rust</li><li>Solana</li><li>Anchor</li><li>TypeScript</li><li>Yellowstone gRPC</li><li>Redis</li><li>TimescaleDB</li><li>GPU kernels</li><li>ratatui</li><li>Prometheus / Grafana</li><li>Node.js</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="sec-head reveal">
+        <h2>Projects <span class="count">05</span></h2>
+        <p class="muted">From a live trading system to single-program case studies. Each card says what it is and what's verifiable.</p>
       </div>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <span class="num">01</span>
-          <span class="chip ok">Deployed on devnet</span>
-        </div>
-        <h3>Anchor escrow</h3>
-        <p class="desc">Two-party SPL token escrow with PDA vaults and delegated authority. Offer, atomic take, cancel and refund, all enforced by account constraints rather than trust. The demo walks a full cycle with a Phantom wallet and mints throwaway tokens for you.</p>
-        <ul class="tags"><li>Rust</li><li>Anchor 0.30</li><li>SPL Token</li><li>TypeScript</li></ul>
-        <div class="pid">
-          <code>9VcbzbGs9Et814sq6z7dLYaP6qPq6tffv2nHDSPqoeTo</code>
-          <button class="copy" data-copy="solana program show 9VcbzbGs9Et814sq6z7dLYaP6qPq6tffv2nHDSPqoeTo --url devnet">copy verify</button>
-        </div>
-        <div class="card-links">
-          <a href="./solana-anchor-escrow/">source</a>
-          <a href="https://alex1997654.github.io/web3-projects/solana-anchor-escrow/docs/">live demo</a>
-        </div>
-      </article>
+      <div class="projects-grid">
+        <article class="proj reveal">
+          <div class="proj-img"><img src="assets/cards/praxis.webp" alt="Praxis terminal: live candlestick chart on the token page" loading="lazy"></div>
+          <div class="proj-body">
+            <div class="card-top">
+              <span class="num">01</span>
+              <span class="chip ok">Live capital since 2026</span>
+            </div>
+            <h3>Praxis</h3>
+            <p class="desc">An automated trading system on Solana mainnet: real-time Geyser ingestion, GPU-resident strategy evaluation, tiered wallets with rotation and transfers, and a closed tuning loop that publishes parameters to the running system. Live capital, one operator, end to end.</p>
+            <ul class="tags"><li>Rust</li><li>Geyser gRPC</li><li>GPU</li><li>TimescaleDB</li><li>ratatui</li></ul>
+            <div class="card-links">
+              <a href="./praxis/">learn more</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <span class="num">02</span>
-          <span class="chip ok">Deployed on devnet</span>
-        </div>
-        <h3>Constant-product AMM</h3>
-        <p class="desc">Four instructions, one pool per token pair, no admin authority anywhere. The hard parts are the math and the account layout: checked u64 arithmetic, a rounding direction fixed before any code was written, and slippage enforced inside the program.</p>
-        <ul class="tags"><li>Rust</li><li>Anchor 0.30</li><li>SPL Token</li><li>CLI demo</li></ul>
-        <div class="pid">
-          <code>DWqPzswcf4rvZSb5yGj14Cy7fnyGvrgUM17N4WnkLheY</code>
-          <button class="copy" data-copy="solana program show DWqPzswcf4rvZSb5yGj14Cy7fnyGvrgUM17N4WnkLheY --url devnet">copy verify</button>
-        </div>
-        <div class="card-links">
-          <a href="./solana-anchor-amm/">source</a>
-        </div>
-      </article>
+        <article class="proj reveal">
+          <div class="proj-img"><img src="assets/cards/escrow.png" alt="Anchor escrow demo: wallet connect and offer form" loading="lazy"></div>
+          <div class="proj-body">
+            <div class="card-top">
+              <span class="num">02</span>
+              <span class="chip ok">Deployed on devnet</span>
+            </div>
+            <h3>Anchor escrow</h3>
+            <p class="desc">Two-party SPL token escrow with PDA vaults and delegated authority. Offer, atomic take, cancel and refund, all enforced by account constraints rather than trust. The demo walks a full cycle with a Phantom wallet.</p>
+            <ul class="tags"><li>Rust</li><li>Anchor 0.30</li><li>SPL Token</li><li>TypeScript</li></ul>
+            <div class="pid">
+              <code>9VcbzbGs9Et814sq6z7dLYaP6qPq6tffv2nHDSPqoeTo</code>
+              <button class="copy" data-copy="solana program show 9VcbzbGs9Et814sq6z7dLYaP6qPq6tffv2nHDSPqoeTo --url devnet">copy verify</button>
+            </div>
+            <div class="card-links">
+              <a href="./solana-anchor-escrow/">source</a>
+              <a href="https://alex1997654.github.io/web3-projects/solana-anchor-escrow/docs/">live demo</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <span class="num">03</span>
-          <span class="chip ok">Live demo</span>
-        </div>
-        <h3>Chain dashboard</h3>
-        <p class="desc">Live on-chain activity in the browser, with nothing behind it: no backend, no database. Public WebSocket endpoints, decoding client-side, reconnect with backoff when the endpoint pushes back. The decoder is a standalone module with its own unit tests.</p>
-        <ul class="tags"><li>TypeScript</li><li>Vite</li><li>WebSocket</li><li>Solana RPC</li></ul>
-        <div class="card-links">
-          <a href="./solana-chain-dashboard/">source</a>
-          <a href="https://alex1997654.github.io/web3-projects/solana-chain-dashboard/dashboard/">live demo</a>
-        </div>
-      </article>
+        <article class="proj reveal">
+          <div class="proj-img"><img src="assets/cards/amm.png" alt="Constant-product AMM source on GitHub" loading="lazy"></div>
+          <div class="proj-body">
+            <div class="card-top">
+              <span class="num">03</span>
+              <span class="chip ok">Deployed on devnet</span>
+            </div>
+            <h3>Constant-product AMM</h3>
+            <p class="desc">Four instructions, one pool per token pair, no admin authority anywhere. The hard parts are the math and the account layout: checked u64 arithmetic, a rounding direction fixed before any code was written, and slippage enforced inside the program.</p>
+            <ul class="tags"><li>Rust</li><li>Anchor</li><li>CPMM math</li></ul>
+            <div class="pid">
+              <code>DWqPzswcf4rvZSb5yGj14Cy7fnyGvrgUM17N4WnkLheY</code>
+              <button class="copy" data-copy="solana program show DWqPzswcf4rvZSb5yGj14Cy7fnyGvrgUM17N4WnkLheY --url devnet">copy verify</button>
+            </div>
+            <div class="card-links">
+              <a href="./solana-anchor-amm/">source</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <span class="num">04</span>
-          <span class="chip ok">Deployed on devnet</span>
-        </div>
-        <h3>Token-2022 vesting</h3>
-        <p class="desc">Cliff plus linear release on Token-2022, one PDA per schedule, multiple concurrent schedules per beneficiary, optional revocation that returns unvested tokens only. Claim math is capped at the total, so nobody can over-claim, including the beneficiary.</p>
-        <ul class="tags"><li>Rust</li><li>Anchor 0.30</li><li>Token-2022</li><li>TypeScript</li></ul>
-        <div class="pid">
-          <code>A8MoJRBGw2k9MEgK9wzxjtVgpRfYLKQD6UuF9weSAdoF</code>
-          <button class="copy" data-copy="solana program show A8MoJRBGw2k9MEgK9wzxjtVgpRfYLKQD6UuF9weSAdoF --url devnet">copy verify</button>
-        </div>
-        <div class="card-links">
-          <a href="./solana-token22-vesting/">source</a>
-          <a href="https://alex1997654.github.io/web3-projects/solana-token22-vesting/app/">live demo</a>
-        </div>
-      </article>
+        <article class="proj reveal">
+          <div class="proj-img"><img src="assets/cards/dashboard.png" alt="Chain dashboard: live Solana activity in the browser" loading="lazy"></div>
+          <div class="proj-body">
+            <div class="card-top">
+              <span class="num">04</span>
+              <span class="chip ok">Live demo</span>
+            </div>
+            <h3>Chain dashboard</h3>
+            <p class="desc">Live on-chain activity in the browser, with nothing behind it: no backend, no database. Public WebSocket endpoints, decoding client-side, reconnect with backoff when the endpoint pushes back. The decoder is a standalone module with its own unit tests.</p>
+            <ul class="tags"><li>JavaScript</li><li>Solana RPC</li><li>WebSocket</li></ul>
+            <div class="card-links">
+              <a href="./solana-chain-dashboard/">source</a>
+              <a href="https://alex1997654.github.io/web3-projects/solana-chain-dashboard/dashboard/">live demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj reveal">
+          <div class="proj-img"><img src="assets/cards/vesting.png" alt="Token-2022 vesting app: schedule and claim UI" loading="lazy"></div>
+          <div class="proj-body">
+            <div class="card-top">
+              <span class="num">05</span>
+              <span class="chip ok">Deployed on devnet</span>
+            </div>
+            <h3>Token-2022 vesting</h3>
+            <p class="desc">Cliff plus linear release on Token-2022, one PDA per schedule, multiple concurrent schedules per beneficiary, optional revocation that returns unvested tokens only. Claim math is capped at the total, so nobody can over-claim, including the beneficiary.</p>
+            <ul class="tags"><li>Rust</li><li>Anchor</li><li>Token-2022</li></ul>
+            <div class="pid">
+              <code>A8MoJRBGw2k9MEgK9wzxjtVgpRfYLKQD6UuF9weSAdoF</code>
+              <button class="copy" data-copy="solana program show A8MoJRBGw2k9MEgK9wzxjtVgpRfYLKQD6UuF9weSAdoF --url devnet">copy verify</button>
+            </div>
+            <div class="card-links">
+              <a href="./solana-token22-vesting/">source</a>
+              <a href="https://alex1997654.github.io/web3-projects/solana-token22-vesting/app/">live demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="contact">

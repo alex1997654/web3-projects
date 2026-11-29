@@ -17,7 +17,7 @@ Each Anchor project deploys to devnet and records its program ID in its own READ
 
 ## Praxis, the main project
 
-My main project is Praxis, an automated trading system on Solana: a 26-crate Rust workspace with real-time Geyser ingestion, protocol decoding, GPU-resident strategy evaluation, tiered wallet execution with rotation and transfers, and a closed tuning loop that publishes new parameters to the running system. It has carried live capital since 2026, built and operated by one person. The source stays private; redacted screenshots and a development log are on [the Praxis page](./praxis/).
+My main project is Praxis, an automated trading system on Solana: real-time Geyser ingestion,
 
 ## The site
 

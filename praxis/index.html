@@ -78,11 +78,11 @@
     <p class="lede">It ingests the chain in real time over a Geyser gRPC feed, decodes protocol events, and keeps a live picture of every market it cares about. A GPU-resident decision kernel scores thousands of strategy seats per second against that picture. Seats that earn keep trading real capital; seats that drain get closed.</p>
     <p class="lede">Execution runs through a tiered wallet system. Hot wallets trade, relay wallets stage funds, a cold vault holds the reserve. Rotation moves keys between tiers on a schedule, transfers sweep SOL between them automatically, and every leg is on the dashboard. Around all of it, a closed tuning loop studies live results and publishes new parameters to the running system. The kernel is the same code in backtest and live, so what was tuned is what trades.</p>
     <div class="stats">
-      <div class="stat"><b>26</b><span>Rust crates in one workspace</span></div>
-      <div class="stat"><b>~640k</b><span>lines of Rust</span></div>
-      <div class="stat"><b>551</b><span>commits since Aug 2026</span></div>
-      <div class="stat"><b>213</b><span>files under test</span></div>
-      <div class="stat"><b>2026</b><span>carrying live capital since</span></div>
+      <div class="stat"><b>~14k</b><span>live strategy seats scored</span></div>
+      <div class="stat"><b>600+</b><span>transactions decoded per second</span></div>
+      <div class="stat"><b>150+</b><span>chain events per second</span></div>
+      <div class="stat"><b>965</b><span>wallets across three tiers</span></div>
+      <div class="stat"><b>24/7</b><span>live since 2026</span></div>
     </div>
   </header>
 
