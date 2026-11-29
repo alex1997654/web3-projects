@@ -53,7 +53,7 @@
 
     function ensureWasm() {
         if (!wasmReady) {
-            wasmReady = wasm_bindgen('/tui-chart/praxis_chart_wasm_bg.wasm');
+            wasmReady = wasm_bindgen('tui-chart/praxis_chart_wasm_bg.wasm');
         }
         return wasmReady;
     }
@@ -103,7 +103,7 @@
     function fetchAndSeedKlines(tfIdx) {
         var res = KLINES_RES[tfIdx];
         var from = st.birth || 0;
-        var url = '/api/klines/' + encodeURIComponent(st.mint) +
+        var url = '/dsh/klines/' + encodeURIComponent(st.mint) +
             '?resolution=' + encodeURIComponent(res) +
             '&from=' + from + '&to=' + nowSecs();
         setStatus('loading ' + res + ' history...');
@@ -518,7 +518,7 @@
      * feedTrade, face, setFace }.
      * ================================================================== */
 
-    var POS_TF = 0; // 1s default (TUI user directive 2026-10-25)
+    var POS_TF = 3; // 1m candles for the frozen copy (1s windows are too large to snapshot)
     var POS_MIN_COLS = 18; // TUI fits_chart: width-2 >= GUTTER_W+10
     var POS_MIN_ROWS = 9;  // TUI fits_chart: height-2 >= 7
 
@@ -580,7 +580,7 @@
         var res = KLINES_RES[tfIdx];
         var now = nowSecs();
         var from = c.entryTs > 0 ? c.entryTs - 600 : now - 3600;
-        var url = '/api/klines/' + encodeURIComponent(c.mint) +
+        var url = '/dsh/klines/' + encodeURIComponent(c.mint) +
             '?resolution=' + encodeURIComponent(res) +
             '&from=' + from + '&to=' + now;
         posStatus(c, 'loading ' + res + '...');

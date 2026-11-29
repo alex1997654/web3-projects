@@ -53,6 +53,14 @@
     if (h >= 0) s = s.slice(0, h);
     return s;
   }
+  function isGz(v) {
+    return v && v.length > 2 && v[0] === 0x1f && v[1] === 0x8b;
+  }
+  async function inflate(v) {
+    if (!isGz(v)) return typeof v === 'string' ? v : new TextDecoder().decode(v);
+    var st = new Blob([v]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return await new Response(st).text();
+  }
   async function sha1(s) {
     var b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s));
     return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 20);
@@ -73,9 +81,16 @@
       return new Response('', { status: 404 });
     }
     if (!db) return new Response('{\"error\":\"no snapshot\"}', { status: 503, headers: { 'Content-Type': 'application/json' } });
+    if (path.indexOf('/dsh/') !== 0 && path.indexOf('/dsh-tr/') !== 0 && path.indexOf('/api/') !== 0) {
+      return realFetch(path, init);
+    }
+    if (path.indexOf('/api/') === 0) path = '/dsh/' + path.slice(5);
     var k = await sha1(path);
     var hit = q1('SELECT b, ct FROM http WHERE k = ?', [k]);
-    if (hit) return new Response(hit[0], { status: 200, headers: { 'Content-Type': hit[1] || 'application/json' } });
+    if (hit) {
+      var bodyText = await inflate(hit[0]);
+      return new Response(bodyText, { status: 200, headers: { 'Content-Type': hit[1] || 'application/json' } });
+    }
     if (path.indexOf('/dsh/token-image/') === 0) return new Response('{\"image_url\":null}', { status: 200, headers: { 'Content-Type': 'application/json' } });
     return new Response('{\"error\":\"not in snapshot\"}', { status: 404, headers: { 'Content-Type': 'application/json' } });
   };
@@ -92,9 +107,10 @@
         await ready;
         if (!db) return;
         var rows = q('SELECT t, frame FROM ws ORDER BY seq') || [];
-        rows.forEach(function (r) {
+        var texts = await Promise.all(rows.map(function (r) { return inflate(r[1]); }));
+        rows.forEach(function (r, i) {
           setTimeout(function () {
-            if (self.readyState === 1 && self.onmessage) self.onmessage({ data: r[1] });
+            if (self.readyState === 1 && self.onmessage) self.onmessage({ data: texts[i] });
           }, Math.max(0, r[0] - 30));
         });
       })();
