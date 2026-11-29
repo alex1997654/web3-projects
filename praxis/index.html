@@ -6,7 +6,6 @@
   <title>Praxis — automated trading on Solana</title>
   <meta name="description" content="Praxis, an automated trading system for Solana built and operated by one person. Real-time Geyser ingestion, GPU strategy evaluation, tiered wallet execution with rotation, and a self-tuning loop. Screenshots and development log.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Cpath d='M4 5h8l-2.5 2.5H4zM4 8.5h5.5L7 11H4z' fill='%2314f195'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="frame/liquidframe.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -47,8 +46,21 @@
     .app-frame { width: 100%; height: 960px; margin-top: .3rem; background: #0a0e14; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .app-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
     .phone-demo { display: flex; justify-content: center; margin: 3.4rem 0 1rem; }
-    .lf-praxis .phone-screen { padding-top: 50px; background: #0d1117; }
-    .lf-praxis .phone-screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .ip18 { position: relative; width: 434px; height: 906px; border-radius: 72px; background: linear-gradient(145deg, #4a4f57 0%, #22262c 18%, #3d4249 45%, #171a1f 72%, #383d44 100%); box-shadow: inset 0 2px 3px rgba(255,255,255,.16), inset 0 -2px 4px rgba(0,0,0,.5), 0 30px 70px rgba(0,0,0,.55); }
+    .ip18-glass { position: absolute; inset: 7px; border-radius: 72px; background: #000; overflow: hidden; }
+    .ip18-screen { position: absolute; inset: 9px; border-radius: 71px; overflow: hidden; background: #0d1117; padding-top: 54px; }
+    .ip18-screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .ip18-island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 125px; height: 36px; background: #000; border-radius: 20px; z-index: 40; box-shadow: 0 0 0 1px rgba(255,255,255,.07); }
+    .ip18-island::after { content: ''; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #16202e, #04060a 75%); box-shadow: inset 0 0 3px rgba(90,140,255,.28); }
+    .ip18-status { position: absolute; top: 0; left: 0; right: 0; height: 54px; padding: 15px 30px 0 36px; display: flex; justify-content: space-between; align-items: flex-start; color: #fff; font: 600 15px/1 -apple-system, 'Segoe UI', system-ui, sans-serif; z-index: 30; pointer-events: none; }
+    .ip18-icons { display: flex; align-items: center; gap: 6px; }
+    .ip18-home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 140px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.85); z-index: 30; }
+    .ip18-btn { position: absolute; background: linear-gradient(90deg, #34383e, #5a5f66, #272b30); border-radius: 2px; }
+    .ip18-action { left: -3px; top: 132px; width: 4px; height: 34px; }
+    .ip18-volup { left: -3px; top: 190px; width: 4px; height: 60px; }
+    .ip18-voldown { left: -3px; top: 262px; width: 4px; height: 60px; }
+    .ip18-power { right: -3px; top: 196px; width: 4px; height: 94px; }
+    .ip18-camctl { right: -3px; top: 560px; width: 4px; height: 46px; }
     .timeline { border-left: 1px solid var(--border); margin-left: .4rem; padding-left: 1.6rem; }
     .tl-item { position: relative; padding-bottom: 1.8rem; }
     .tl-item::before { content: ''; position: absolute; left: calc(-1.6rem - 4.5px); top: .5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -114,27 +126,32 @@
 
     <div class="wrap">
     <div class="phone-demo">
-      <div class="phone-frame chrome-pwa lf-praxis">
-        <div class="phone-btn phone-btn-action" title="Action Button"></div>
-        <div class="phone-btn phone-btn-volup" title="Volume Up"></div>
-        <div class="phone-btn phone-btn-voldown" title="Volume Down"></div>
-        <div class="phone-btn phone-btn-power" title="Power Button"></div>
-        <div class="phone-notch"></div>
-        <div class="phone-viewport" style="--screen-bg:#0d1117;">
-          <div class="status-bar-info">
-            <div><span>9:41</span></div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <svg width="19" height="13" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.9;"><rect x="1" y="16" width="3.5" height="5" rx="0.5"/><rect x="6.5" y="12" width="3.5" height="9" rx="0.5"/><rect x="12" y="7.5" width="3.5" height="13.5" rx="0.5"/><rect x="17.5" y="3" width="3.5" height="18" rx="0.5" opacity="0.3"/></svg>
-              <svg width="18" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.9;"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M1.5 9.5a15 15 0 0 1 21 0"/></svg>
-              <svg width="25" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px; opacity:0.9;"><rect x="1" y="5" width="18" height="14" rx="3" ry="3"/><line x1="22" y1="10" x2="22" y2="14"/><rect x="3" y="7" width="12" height="10" rx="1.5" ry="1.5" fill="currentColor"/></svg>
-            </div>
-          </div>
-          <div class="home-indicator-area"></div>
-          <div class="phone-screen lf-screen">
+      <!-- iPhone 18 Pro frame built from Apple dimensional drawing 12026-09-09:
+           product 71.85 x 150.01 mm, active area 66.57 x 144.73 mm (402 x 874 pt),
+           bezel 1.44 mm, product corner ~12 mm; rendered at 6.04 px/mm -->
+      <div class="ip18">
+        <div class="ip18-btn ip18-action" title="Action button"></div>
+        <div class="ip18-btn ip18-volup" title="Volume up"></div>
+        <div class="ip18-btn ip18-voldown" title="Volume down"></div>
+        <div class="ip18-btn ip18-camctl" title="Camera control"></div>
+        <div class="ip18-btn ip18-power" title="Power button"></div>
+        <div class="ip18-glass">
+          <div class="ip18-screen">
+          <div class="ip18-island"></div>
+                    <div class="ip18-status">
+                      <span>9:41</span>
+                      <span class="ip18-icons">
+                        <svg width="19" height="13" viewBox="0 0 24 24" fill="currentColor" style="opacity:.92;"><rect x="1" y="16" width="3.5" height="5" rx="0.5"/><rect x="6.5" y="12" width="3.5" height="9" rx="0.5"/><rect x="12" y="7.5" width="3.5" height="13.5" rx="0.5"/><rect x="17.5" y="3" width="3.5" height="18" rx="0.5" opacity="0.3"/></svg>
+                        <svg width="18" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.92;"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M1.5 9.5a15 15 0 0 1 21 0"/></svg>
+                        <svg width="25" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px; opacity:.92;"><rect x="1" y="5" width="18" height="14" rx="3" ry="3"/><line x1="22" y1="10" x2="22" y2="14"/><rect x="3" y="7" width="12" height="10" rx="1.5" ry="1.5" fill="currentColor"/></svg>
+                      </span>
+                    </div>
+                    <div class="ip18-home"></div>
+
             <iframe src="mobile/" title="Praxis mobile app, frozen copy" loading="lazy"></iframe>
           </div>
         </div>
-      </div>
+      </div>      </div>
     </div>
     </div>
   </section>
