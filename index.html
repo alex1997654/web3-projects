@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alex — Solana and Rust Developer</title>
-  <meta name="description" content="Solana and Rust developer. I build trading systems, on-chain programs, and real-time infrastructure, and I run what I build. Live trading system on mainnet, Anchor programs on devnet you can verify yourself.">
+  <title>Alessandro — Blockchain, AI/ML and Web Developer</title>
+  <meta name="description" content="Blockchain, AI/ML and web developer. I build trading systems and on-chain programs, train the models that drive them, and write the interfaces around them. Live trading system on mainnet, Anchor programs on devnet you can verify yourself.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Cpath d='M4 5h8l-2.5 2.5H4zM4 8.5h5.5L7 11H4z' fill='%2314f195'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,16 +23,10 @@
   </nav>
 
   <header class="hero">
-    <p class="kicker reveal">Solana · Rust · systems</p>
-    <h1 class="reveal">Hello, I'm <span class="grad">Alex</span>.</h1>
-    <p class="lede reveal">I'm a Solana and Rust developer. I build trading systems, on-chain programs, and the real-time infrastructure in between, and I run what I build.</p>
-    <div class="hero-cta reveal">
-      <a class="btn primary" href="#projects">View my work</a>
-      <a class="btn ghost" href="https://github.com/alex1997654">GitHub</a>
-      <span class="live-badge" id="devnet-badge" title="Portfolio devnet payer, live balance from a public RPC">
-        <span class="dot" id="devnet-dot"></span><span id="devnet-text">checking devnet…</span>
-      </span>
-    </div>
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <p class="kicker reveal">Portfolio</p>
+    <h1 class="reveal">Hello, I'm Alessandro.</h1>
+    <p class="lede reveal">I'm a blockchain, AI/ML and web developer. I build trading systems and on-chain programs, train the models that drive them, and write the web interfaces around them. I run what I build.</p>
   </header>
 
   <main>
@@ -41,11 +35,16 @@
         <h2>About <span class="count">01</span></h2>
       </div>
       <div class="about-body reveal">
-        <p>I work at the systems level. The math gets worked out on paper before it becomes Rust. Backtest and live run the same kernel code. Anything that carries capital gets watched, measured, and hardened after its first real incident. Since 2026 I've been designing, building, and operating a live trading system on Solana mainnet by myself: it ingests the chain over Geyser gRPC, scores strategy seats on the GPU, and executes through a tiered wallet system.</p>
+        <p>I work at the systems level. The math gets worked out on paper before it becomes Rust. Backtest and live run the same kernel code. Anything that carries capital gets watched, measured, and hardened after its first real incident. Since 2026 I've been designing, building, and operating a live trading system on Solana mainnet by myself: it ingests the chain over Geyser gRPC, scores strategy seats on the GPU, executes through a tiered wallet system, and retrains its parameters from live results.</p>
         <p>The projects below are the public side of that work. The Anchor programs are deployed on devnet with their program IDs printed on the card, so you can verify them yourself, in a terminal, right now.</p>
         <ul class="tags about-stack">
-          <li>Rust</li><li>Solana</li><li>Anchor</li><li>TypeScript</li><li>Yellowstone gRPC</li><li>Redis</li><li>TimescaleDB</li><li>GPU kernels</li><li>ratatui</li><li>Prometheus / Grafana</li><li>Node.js</li>
+          <li>Rust</li><li>Solana</li><li>Anchor</li><li>Python</li><li>TypeScript</li><li>Machine learning</li><li>Yellowstone gRPC</li><li>Redis</li><li>TimescaleDB</li><li>GPU kernels</li><li>ratatui</li><li>Node.js</li>
         </ul>
+        <div class="about-badge">
+          <span class="live-badge" id="devnet-badge" title="Portfolio devnet payer, live balance from a public RPC">
+            <span class="dot" id="devnet-dot"></span><span id="devnet-text">checking devnet…</span>
+          </span>
+        </div>
       </div>
     </section>
 
@@ -57,7 +56,7 @@
 
       <div class="projects-grid">
         <article class="proj reveal">
-          <div class="proj-img"><img src="assets/cards/praxis.webp" alt="Praxis terminal: live candlestick chart on the token page" loading="lazy"></div>
+          <div class="proj-img"><img src="assets/cards/praxis.webp" alt="Praxis live dashboard: king of the hill cards, strategy cards and telemetry strip" loading="lazy"></div>
           <div class="proj-body">
             <div class="card-top">
               <span class="num">01</span>
@@ -157,7 +156,7 @@
       <div class="sec-head reveal">
         <h2>Contact <span class="count">01</span></h2>
       </div>
-      <p class="reveal">Freelance Solana and Rust work, remote. Programs, infrastructure, or the awkward parts in between.</p>
+      <p class="reveal">Freelance blockchain, AI/ML and web work, remote. Programs, models, dashboards, or the awkward parts in between.</p>
       <p class="reveal contact-links">
         GitHub: <a href="https://github.com/alex1997654">github.com/alex1997654</a>
         <!-- Add when known:
