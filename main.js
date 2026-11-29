@@ -35,6 +35,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const GREEN = '20,241,149';
   const SLATE = '147,161,176';
+  const KNN_K = 5; // neighbours a flashing dot connects to
 
   const nid = (i, j) => (i < 0 || j < 0 || i >= rows || j >= cols) ? -1 : i * cols + j;
 
@@ -121,12 +122,13 @@ document.querySelectorAll('.copy').forEach((btn) => {
 
   function draw(t) {
     ctx.clearRect(0, 0, W, H);
+    const KR = W * 0.1; // neighbour radius: 10% of the visible width, recomputed per frame
     // nodes
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i];
       const f = flares.get(i);
       const fl = f ? Math.max(0, 1 - (t - f.start) / f.dur) : 0;
-      const near = pointerIn ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / 170) : 0;
+      const near = pointerIn ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / KR) : 0;
       const glow = Math.max(fl * 0.6, near * 0.8);
       const base = 0.13 + 0.07 * Math.sin(t / 1300 + n.ph);
       const a = Math.max(base, glow);
@@ -134,13 +136,19 @@ document.querySelectorAll('.copy').forEach((btn) => {
       ctx.beginPath();
       ctx.arc(n.x, n.y, 1.5 + glow * 1.6, 0, Math.PI * 2);
       ctx.fill();
-      // flare pulse: light two edges only, small and tight
+      // flare pulse: connect to the k nearest neighbours within the dynamic radius
       if (fl > 0.05) {
-        const gi = Math.floor(i / cols), gj = i % cols;
-        for (const nb of [nid(gi, gj + 1), nid(gi + 1, gj)]) {
-          if (nb < 0) continue;
-          const m = nodes[nb];
-          line(n.x, n.y, m.x, m.y, fl * 0.2, GREEN);
+        const near = [];
+        for (const m of nodes) {
+          if (m === n) continue;
+          const dx = m.x - n.x, dy = m.y - n.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < KR * KR) near.push({ m, d2 });
+        }
+        near.sort((a, b) => a.d2 - b.d2);
+        for (let k = 0; k < Math.min(KNN_K, near.length); k++) {
+          const m = near[k].m;
+          line(n.x, n.y, m.x, m.y, fl * 0.3, GREEN);
         }
       }
       // pointer: connect nearby nodes to the cursor
