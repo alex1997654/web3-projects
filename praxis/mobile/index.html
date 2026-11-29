@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <!-- frozen copy: data shim loads before everything else -->
-    <script src="frozen-data.js"></script>
+    <script src="sql-wasm.js"></script>
     <script src="shim.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Praxis Mobile</title>
@@ -3487,7 +3487,7 @@
         // SINGLE STORE: king money/stats live ONLY in hours[h].live — the old
         // top-level pnl/equity/win/loss mirror is deleted (king-core invariant).
         recent_trades: [],
-        hours: {},  // full 24-hour king data from /api/king — each hours[h] is
+        hours: {},  // full 24-hour king data from /dsh/king — each hours[h] is
                     // now an ARRAY of ≤20 per-king entries (king_idx 0..19).
         targets: {}, // per-hour ramp target (hour → desired crowned-king count)
         consecutive_negative_days: 0,
@@ -3770,7 +3770,7 @@
         container.innerHTML = '<div style="text-align:center;color:var(--text-secondary);padding:40px;font-size:12px">Loading...</div>';
         // Fetch lightweight summary
         try {
-            const resp = await fetch('/api/boundary-alerts/summary');
+            const resp = await fetch('/dsh/boundary-alerts/summary');
             boundarySummaryData = await resp.json();
         } catch (e) {
             console.error('Failed to fetch boundary alerts summary:', e);
@@ -3900,13 +3900,13 @@
             // the detail panel reflects engine truth (a draining strategy still
             // holding positions lists them, matching the card's live open-count).
             const reqs = [
-                fetch(`/api/strategy/${rank}/signals${qs}`),
-                fetch(`/api/strategy/${rank}/completed${qs}`),
+                fetch(`/dsh/strategy/${rank}/signals${qs}`),
+                fetch(`/dsh/strategy/${rank}/completed${qs}`),
             ];
             // ${qs} carries ?strategy_id= so the backend resolves the engine by SID
             // against subscriber_engines — a draining engine drains in place at a
             // sticky rank the fresh-only `engines` map no longer holds.
-            if (!isKingSeatRank(rank)) reqs.push(fetch(`/api/strategy/${rank}/positions${qs}`));
+            if (!isKingSeatRank(rank)) reqs.push(fetch(`/dsh/strategy/${rank}/positions${qs}`));
             const resps = await Promise.all(reqs);
             const dbSignals = await resps[0].json();
             const dbCompleted = await resps[1].json();
@@ -4197,7 +4197,7 @@
         const limit = 100;
         const offset = reset ? 0 : boundaryAlertsOffset;
         try {
-            const resp = await fetch(`/api/boundary-alerts?hour=${hour}&category=${activeBoundaryCategory}&offset=${offset}&limit=${limit}`);
+            const resp = await fetch(`/dsh/boundary-alerts?hour=${hour}&category=${activeBoundaryCategory}&offset=${offset}&limit=${limit}`);
             const rows = await resp.json();
             if (reset) {
                 boundaryAlerts = rows;
@@ -4660,13 +4660,13 @@
         if (!boundaryAlerts.length) return;
         const deletedIds = new Set();
         await Promise.all(boundaryAlerts.map(a =>
-            fetch(`/api/boundary-alerts/${a.id}`, { method: 'DELETE' })
+            fetch(`/dsh/boundary-alerts/${a.id}`, { method: 'DELETE' })
                 .then(() => deletedIds.add(a.id))
                 .catch(e => console.error(e))
         ));
         boundaryAlerts = boundaryAlerts.filter(a => !deletedIds.has(a.id));
         try {
-            const resp = await fetch('/api/boundary-alerts/summary');
+            const resp = await fetch('/dsh/boundary-alerts/summary');
             boundarySummaryData = await resp.json();
             updateBadgeFromSummary();
         } catch (e) {}
@@ -4680,13 +4680,13 @@
             const opts = body
                 ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) }
                 : { method: 'POST' };
-            return fetch(`/api/boundary-alerts/${a.id}/resolve`, opts)
+            return fetch(`/dsh/boundary-alerts/${a.id}/resolve`, opts)
                 .then(() => resolvedIds.add(a.id))
                 .catch(e => console.error(e));
         }));
         boundaryAlerts = boundaryAlerts.filter(a => !resolvedIds.has(a.id));
         try {
-            const resp = await fetch('/api/boundary-alerts/summary');
+            const resp = await fetch('/dsh/boundary-alerts/summary');
             boundarySummaryData = await resp.json();
             updateBadgeFromSummary();
         } catch (e) {}
@@ -4701,12 +4701,12 @@
             const opts = body
                 ? { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) }
                 : { method: 'POST' };
-            const resp = await fetch(`/api/boundary-alerts/${id}/resolve`, opts);
+            const resp = await fetch(`/dsh/boundary-alerts/${id}/resolve`, opts);
             await resp.json();
             delete customBoundaryEdits[id];
             boundaryAlerts = boundaryAlerts.filter(x => x.id !== id);
             try {
-                const sr = await fetch('/api/boundary-alerts/summary');
+                const sr = await fetch('/dsh/boundary-alerts/summary');
                 boundarySummaryData = await sr.json();
                 updateBadgeFromSummary();
             } catch (e) {}
@@ -4718,10 +4718,10 @@
 
     async function deleteBoundaryAlert(id) {
         try {
-            await fetch(`/api/boundary-alerts/${id}`, { method: 'DELETE' });
+            await fetch(`/dsh/boundary-alerts/${id}`, { method: 'DELETE' });
             boundaryAlerts = boundaryAlerts.filter(x => x.id !== id);
             try {
-                const sr = await fetch('/api/boundary-alerts/summary');
+                const sr = await fetch('/dsh/boundary-alerts/summary');
                 boundarySummaryData = await sr.json();
                 updateBadgeFromSummary();
             } catch (e) {}
@@ -4932,7 +4932,7 @@
         const container = document.getElementById('txTransfersTable');
         container.innerHTML = '<div class="loading-content">Loading...</div>';
         try {
-            const resp = await fetch(`/api/wallets/tx-history?tier=${encodeURIComponent(tier)}`);
+            const resp = await fetch(`/dsh/wallets/tx-history?tier=${encodeURIComponent(tier)}`);
             if (!resp.ok) throw new Error(resp.statusText);
             const data = await resp.json();
             const txs = data.transactions || [];
@@ -5130,7 +5130,7 @@
 
     async function fetchWalletData() {
         try {
-            const resp = await fetch('/api/wallets');
+            const resp = await fetch('/dsh/wallets');
             if (!resp.ok) throw new Error(resp.statusText);
             walletData = await resp.json();
             renderWallets();
@@ -5347,7 +5347,7 @@
         var badge = event.target;
         badge.textContent = '…';
         try {
-            var resp = await fetch('/api/wallets/' + pubkey + '/claim-airdrops', { method: 'POST' });
+            var resp = await fetch('/dsh/wallets/' + pubkey + '/claim-airdrops', { method: 'POST' });
             var d = await resp.json();
             var r = (d && d.result) || d;
             if (resp.ok && d.ok) {
@@ -5457,7 +5457,7 @@
         btn.disabled = true;
         btn.textContent = '...';
         try {
-            var resp = await fetch('/api/wallets/' + pubkey + '/panic-sell', {
+            var resp = await fetch('/dsh/wallets/' + pubkey + '/panic-sell', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
@@ -5498,7 +5498,7 @@
         const iv = setInterval(async function() {
             attempts++;
             try {
-                const r = await fetch('/api/wallets/action/' + actionId);
+                const r = await fetch('/dsh/wallets/action/' + actionId);
                 const d = await r.json();
                 if (d.status === 'completed') { clearInterval(iv); onComplete(d); }
                 else if (d.status === 'failed') { clearInterval(iv); onFail(d.error_msg || 'Unknown error'); }
@@ -5630,7 +5630,7 @@
         let prevStatus = null;
         const tick = async function() {
             try {
-                const resp = await fetch('/api/wallets/rotation/status');
+                const resp = await fetch('/dsh/wallets/rotation/status');
                 if (!resp.ok) return;
                 const d = await resp.json();
                 renderRotationBanner(d);
@@ -5658,7 +5658,7 @@
 
     async function fetchRotationStatus() {
         try {
-            const resp = await fetch('/api/wallets/rotation/status');
+            const resp = await fetch('/dsh/wallets/rotation/status');
             if (!resp.ok) return;
             const d = await resp.json();
             renderRotationBanner(d);
@@ -5707,7 +5707,7 @@
         if (!confirmed) return;
         document.getElementById('rotatePanel').style.display = 'none';
         try {
-            const resp = await fetch('/api/wallets/rotate', {
+            const resp = await fetch('/dsh/wallets/rotate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ tiers: tiers })
@@ -5734,7 +5734,7 @@
             'The services restart automatically when it completes. The deposit address/QR changes after activation; the old key stays recoverable via the keystore backup. Continue?', true);
         if (!confirmed) return;
         try {
-            const resp = await fetch('/api/wallets/rotate', {
+            const resp = await fetch('/dsh/wallets/rotate', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ tiers: ['cold'] })
@@ -5781,7 +5781,7 @@
         btn.disabled = true;
         btn.textContent = '...';
         try {
-            const resp = await fetch('/api/wallets/action', {
+            const resp = await fetch('/dsh/wallets/action', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ wallet_index: walletIndex, action: action })
@@ -5900,7 +5900,7 @@
         status.className = 'cv-send-status';
 
         try {
-            const resp = await fetch('/api/wallets/action', {
+            const resp = await fetch('/dsh/wallets/action', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ wallet_index: -1, action: 'fund_relay_from_cold', amount_sol: amountSol })
@@ -5967,7 +5967,7 @@
         status.textContent = '';
         status.className = 'cv-send-status';
         try {
-            const resp = await fetch('/api/wallets/action', {
+            const resp = await fetch('/dsh/wallets/action', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ wallet_index: -1, action: 'withdraw_from_cold', destination: addr, amount_sol: amountSol })
@@ -6050,7 +6050,7 @@
     }, 1000);
 
     // ===============================================================
-    // ROLLING-CROWN REAL-TIME FOLD SOURCE (/api/crown-stats?ids=…)
+    // ROLLING-CROWN REAL-TIME FOLD SOURCE (/dsh/crown-stats?ids=…)
     // card-meta.js folds the live session score into the persisted Crown
     // window on every WS tick; the window components (mean/sd/n) and the
     // env k (PRAXIS_KING_LCB_K) come from this on-demand fetch — they only
@@ -6065,8 +6065,8 @@
     // handful of rows.
     // ===============================================================
     window.PRAXIS_CROWN_K = null;   // unknown until the first crown-stats poll — no fabricated k (G5)
-    // LAST-response cache of /api/crown-stats rows (sid → row). King seats
-    // are wholesale-REPLACED by fetchKingState() (/api/king) — boot, panel
+    // LAST-response cache of /dsh/crown-stats rows (sid → row). King seats
+    // are wholesale-REPLACED by fetchKingState() (/dsh/king) — boot, panel
     // open, reconnect heal, and after seat mode actions (no standing poll); that
     // replace silently dropped the fold-window fields this poll had written
     // onto the seats, so the king-card Crown fell back to the persisted
@@ -6129,7 +6129,7 @@
         if (document.hidden) return;
         try {
             const ids = crownStatsIds();
-            const r = await fetch('/api/crown-stats' + (ids.length ? '?ids=' + ids.join(',') : ''));
+            const r = await fetch('/dsh/crown-stats' + (ids.length ? '?ids=' + ids.join(',') : ''));
             if (!r.ok) return;
             const d = await r.json();
             if (d && typeof d.crown_k === 'number' && d.crown_k > 0) window.PRAXIS_CROWN_K = d.crown_k;
@@ -6170,7 +6170,7 @@
     }
     function connect() {
         const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-        ws = new WebSocket(`${protocol}//${window.location.host}/ws`);
+        ws = new WebSocket('dsh-socket');
 
         ws.onopen = () => {
             connected = true;
@@ -6762,7 +6762,7 @@
         const btn = document.querySelector('.corruption-disarm-btn');
         if (btn) { btn.disabled = true; btn.textContent = 'Disarming…'; }
         try {
-            const resp = await fetch('/api/corruption/disarm', { method: 'POST' });
+            const resp = await fetch('/dsh/corruption/disarm', { method: 'POST' });
             const data = await resp.json();
             if (!data.ok) alert('Disarm failed: ' + (data.error || 'unknown'));
             // Banner clears via the corruption_alert WS broadcast (active:false).
@@ -6930,7 +6930,7 @@
     function pollGpuStats() {
         return;
         if (document.hidden) return;
-        fetch('/api/gpu-stats').then(r => r.json()).then(d => {
+        fetch('/dsh/gpu-stats').then(r => r.json()).then(d => {
             if (d.error) return;
             const utilEl = document.getElementById('gpuUtilVal');
             const vramEl = document.getElementById('gpuVramVal');
@@ -6953,7 +6953,7 @@
     // ── CPU / RAM Stats (on demand) ─────────────────
     function pollCpuStats() {
         if (document.hidden) return;
-        fetch('/api/cpu-stats').then(r => r.json()).then(d => {
+        fetch('/dsh/cpu-stats').then(r => r.json()).then(d => {
             const cpuEl = document.getElementById('cpuUtilVal');
             const ramEl = document.getElementById('ramUtilVal');
             const health = document.getElementById('cpuHealth');
@@ -7077,7 +7077,7 @@
         const container = document.getElementById('scriptsListContainer');
         if (!container) return;
         try {
-            const r = await fetch('/api/scripts/list');
+            const r = await fetch('/dsh/scripts/list');
             const list = await r.json();
             _scriptsListCache = Array.isArray(list) ? list : [];
             renderScriptsList();
@@ -7119,7 +7119,7 @@
         const pre = document.getElementById('scriptsLog_' + safeId);
         if (!pre) return;
         try {
-            const r = await fetch('/api/scripts/log/' + encodeURIComponent(name));
+            const r = await fetch('/dsh/scripts/log/' + encodeURIComponent(name));
             const j = await r.json();
             const tail = (j && j.tail) ? j.tail : '';
             if (!tail) return;
@@ -7140,7 +7140,7 @@
             btn.disabled = true;
         }
         try {
-            const r = await fetch('/api/scripts/run/' + encodeURIComponent(name), { method: 'POST' });
+            const r = await fetch('/dsh/scripts/run/' + encodeURIComponent(name), { method: 'POST' });
             const j = await r.json().catch(() => ({}));
             if (r.ok && j.ok) {
                 if (btn) {
@@ -7382,7 +7382,7 @@
     // trailing fetch fires (mirrors the desktop dashboard). A burst landing
     // mid-flight (onopen heal + a king_state WS push's panel refresh + a
     // panel open in the same tick) can otherwise fan out into concurrent
-    // /api/king hits; now at most two are ever on the wire. fetchKingState
+    // /dsh/king hits; now at most two are ever on the wire. fetchKingState
     // stays the impl — it returns its fetch promise (an already-resolved
     // one when hidden). The standing 20s reconcile poll is GONE: the
     // authoritative king_state WS frame self-heals dropped transitions.
@@ -7400,7 +7400,7 @@
         });
     }
 
-    // applyKingState: fold one authoritative /api/king-shaped payload into
+    // applyKingState: fold one authoritative /dsh/king-shaped payload into
     // kingState and re-render. Shared by the HTTP fetch (fetchKingState)
     // and the 'king_state' WS push — same payload, one apply path.
     function applyKingState(data) {
@@ -7409,7 +7409,7 @@
             // Surface it; do NOT fall through to the hours-or-empty
             // default which silently wipes kingState.hours and
             // renders empty grids.
-            console.error('[king] /api/king error:', data.error);
+            console.error('[king] /dsh/king error:', data.error);
             return;
         }
         const h = new Date().getUTCHours();
@@ -7540,7 +7540,7 @@
 
     function fetchKingState() {
         if (document.hidden) return Promise.resolve();
-        return fetch('/api/king')
+        return fetch('/dsh/king')
             .then(r => r.json())
             .then(data => { applyKingState(data); })
             .catch(() => {});
@@ -7694,7 +7694,7 @@
     const _kingHourExpanded = {};
 
     // ── Lazy per-hour face-card detail (mirrors desktop) ─────────────────
-    // Summary /api/king omits the heavy per-seat fields; GET /api/king/{h}/detail
+    // Summary /dsh/king omits the heavy per-seat fields; GET /dsh/king/{h}/detail
     // on dropdown-expand, merge into kingState, DROP on collapse (released).
     const _kingDetail = {};
     const _kingDetailLoading = {};
@@ -7718,7 +7718,7 @@
     function fetchKingDetail(h) {
         if (_kingDetailLoading[h]) return;
         _kingDetailLoading[h] = true;
-        fetch('/api/king/' + h + '/detail')
+        fetch('/dsh/king/' + h + '/detail')
             .then(function(r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
@@ -7852,7 +7852,7 @@
         return '<div class="king-hour-group' + (isLive ? ' live' : '') + '" data-khg-hour="' + hourSlot + '">' + header + body + '</div>';
     }
 
-    // Per-hour ramp control → POST /api/king/target/{hour}. 0..20.
+    // Per-hour ramp control → POST /dsh/king/target/{hour}. 0..20.
 
     // One per-king card (hour, king_idx). data-hour + data-king-idx key it so
     // every in-place updater + querySelector can target the exact seat. Tapping
@@ -8013,7 +8013,7 @@
             && Array.isArray(k.score_window5) && k.score_window5.length
             && ((k.live.win_count || 0) + (k.live.loss_count || 0)) > 0);
         // S1 Crown (frozen stage-1 optimizer snapshot, mig 110/113): flat
-        // s1_crown rides the lazy /api/king/{h}/detail seat payload (the
+        // s1_crown rides the lazy /dsh/king/{h}/detail seat payload (the
         // strategies row is the single carrier — standing + de-seated seats
         // alike, server.rs king track merge). Static for the strategy's life:
         // rendered at build, never patched in-place (mirrors card-meta.js).
@@ -8308,7 +8308,7 @@
     }
 
     function fetchKingErrored() {
-        fetch('/api/king/errored')
+        fetch('/dsh/king/errored')
             .then(function(r) { return r.json(); })
             .then(function(j) {
                 kingState.errored = {};
@@ -8321,7 +8321,7 @@
     function handleKingErrored(data) {
         if (!kingState.errored) kingState.errored = {};
         kingState.errored[String(data.hour_slot)] = data.reason || 'errored';
-        // Remember the errored seat so RETRY targets it (GET /api/king/errored
+        // Remember the errored seat so RETRY targets it (GET /dsh/king/errored
         // is hour-keyed → non-WS entries default to king_idx 0).
         if (!kingState.erroredIdx) kingState.erroredIdx = {};
         kingState.erroredIdx[String(data.hour_slot)] = data.king_idx || 0;
@@ -8331,7 +8331,7 @@
         var h = kingState.hour_slot;
         var idx = (kingState.erroredIdx && kingState.erroredIdx[String(h)]) || 0;
         if (!confirm('Retry king ' + idx + ' for hour ' + String(h).padStart(2, '0') + '?')) return;
-        fetch('/api/king/' + h + '/' + idx + '/retry', { method: 'POST' })
+        fetch('/dsh/king/' + h + '/' + idx + '/retry', { method: 'POST' })
             .then(function(r) { return r.json(); })
             .then(function(j) {
                 if (j && j.ok) {
@@ -8363,7 +8363,7 @@
     // ── Per-king Dry → Real conversion (current-hour only) ──
     //
     // Mirrors desktop `window.makeKingReal` (index.html ~:8784) and hits the
-    // same `POST /api/king/{strategy_id}/make-real` route. That handler
+    // same `POST /dsh/king/{strategy_id}/make-real` route. That handler
     // persists `trade_mode='real'` FIRST, then enqueues the relay→hot fund
     // tx, waits for the wallet snapshot, flips the engine to LiveReal, and
     // stamps `crown_starting`. Differs from `kingGoLive()` (which bulk-flips
@@ -8377,7 +8377,7 @@
             btn.textContent = 'FUNDING…';
             btn.style.opacity = '0.7';
         }
-        fetch('/api/king/' + strategyId + '/make-real', { method: 'POST' })
+        fetch('/dsh/king/' + strategyId + '/make-real', { method: 'POST' })
             .then(r => r.json())
             .then(j => {
                 if (!j.ok) {
@@ -8409,7 +8409,7 @@
     // ── King live/dry mode switching ──
     function kingGoLive() {
         if (!confirm('Set ALL hours (except current) to REAL mode? Real money trades will execute.\n\nOnly one of ALL REAL / CHERRY REAL / KING MONEY is active — this disables any armed standing mode.')) return;
-        fetch('/api/king/go-live', { method: 'POST' })
+        fetch('/dsh/king/go-live', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) { kingState.cherry_real = false; kingState.kmoney_real = false; fetchKingState(); }
@@ -8424,7 +8424,7 @@
     // the other two server-side; the local flags flip for instant UI.
     window.kingCherryReal = function() {
         if (!confirm('Enable CHERRY REAL mode?\n\nAt every hour finalization each seated king gets a confidence score:\n  A - per-hour archetype percentile (rolling 60d league table)\n  B - own king-day W/L record\n  C - latest-5 finalization-day form\n  D - produced avg hold (best at 60s or less)\n  E - S1 Crown under 10 live days\n\nScore = 0.2A + 0.5B + 0.0C + 0.2D + 0.1E — 0.75 or higher goes REAL, the rest stay DRY.\nCherry gates money only: crowning stays crown score, pin days ignored.\n\nOnly one of ALL REAL / CHERRY REAL / KING MONEY can be active — arming this disables the others.')) return;
-        fetch('/api/king/cherry-real/enable', { method: 'POST' })
+        fetch('/dsh/king/cherry-real/enable', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) {
@@ -8442,7 +8442,7 @@
     window.kingCherryRealToggle = function() {
         if (kingState.cherry_real === true) {
             if (!confirm('Turn cherry DORMANT?\n\nAll non-current hours flip to DRY immediately (running positions not force-sold). Scoring keeps running every hour in the A/C/K tracker as if it were on.')) return;
-            fetch('/api/king/cherry-real/disable', { method: 'POST' })
+            fetch('/dsh/king/cherry-real/disable', { method: 'POST' })
                 .then(r => r.json())
                 .then(data => {
                     if (data.ok) { kingState.cherry_real = false; fetchKingState(); }
@@ -8456,7 +8456,7 @@
 
     window.kingKMoneyReal = function() {
         if (!confirm('Enable KING MONEY mode?\n\nAt every hour finalization each crowned king is checked:\n  KM1 - at least 2 completed king sessions\n  KM2 - cumulative king money PnL above 0\n  KM3 - king session win rate at least 60 percent\n  KM4 - S1 Crown above 0 when under 10 live days\n\nPassing kings go REAL, failing stay DRY.\nBacktest 2026-09-18..25: +1.31 SOL (cherry: -1.92).\n\nOnly one of ALL REAL / CHERRY REAL / KING MONEY can be active — arming this disables the others.')) return;
-        fetch('/api/king/kmoney-real/enable', { method: 'POST' })
+        fetch('/dsh/king/kmoney-real/enable', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) {
@@ -8470,7 +8470,7 @@
 
     window.kingKMoneyRealDisable = function() {
         if (!confirm('Disable KING MONEY and set ALL non-current hours back to DRY?')) return;
-        fetch('/api/king/kmoney-real/disable', { method: 'POST' })
+        fetch('/dsh/king/kmoney-real/disable', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) { kingState.kmoney_real = false; fetchKingState(); }
@@ -8503,7 +8503,7 @@
 
     function kingCancelLive() {
         if (!confirm('Set ALL hours (except current) back to DRY mode?')) return;
-        fetch('/api/king/cancel-live', { method: 'POST' })
+        fetch('/dsh/king/cancel-live', { method: 'POST' })
             .then(r => r.json())
             .then(data => { if (data.ok) { fetchKingState(); } })
             .catch(e => alert('Error: ' + e.message));
@@ -8511,22 +8511,22 @@
 
     function kingSoftStop() {
         if (!confirm('Set ALL hours (except current) to DRY mode?')) return;
-        fetch('/api/king/soft-stop', { method: 'POST' })
+        fetch('/dsh/king/soft-stop', { method: 'POST' })
             .then(r => r.json())
             .then(data => { if (data.ok) { fetchKingState(); } })
             .catch(e => alert('Error: ' + e.message));
     }
 
     // Header EMERGENCY STOP — fan out over EVERY crowned seat of the current
-    // hour (the per-king /api/king/{hour}/{king_idx}/hard-stop route replaced
-    // the old hour-level /api/king/hard-stop).
+    // hour (the per-king /dsh/king/{hour}/{king_idx}/hard-stop route replaced
+    // the old hour-level /dsh/king/hard-stop).
     function kingHardStop() {
         const h = kingState.hour_slot;
         let idxs = kingIdxsForHour(h);
         if (idxs.length === 0) idxs = [0];
         if (!confirm('EMERGENCY STOP: sell ALL open positions of all ' + idxs.length + ' king(s) on hour ' + String(h).padStart(2, '0') + ' at market and block restart this hour. Continue?')) return;
         Promise.all(idxs.map(function(i) {
-            return fetch('/api/king/' + h + '/' + i + '/hard-stop', { method: 'POST' })
+            return fetch('/dsh/king/' + h + '/' + i + '/hard-stop', { method: 'POST' })
                 .then(function(r) { return r.ok ? r.json() : { ok: false }; })
                 .catch(function() { return { ok: false }; });
         })).then(function(results) {
@@ -8829,7 +8829,7 @@
     }
 
     // Dethrone ONE king (hour, king_idx). Delegates to the shared per-king
-    // route helper (confirm + /api/king/{h}/{idx}/dethrone + re-render). The
+    // route helper (confirm + /dsh/king/{h}/{idx}/dethrone + re-render). The
     // helper preserves the per-king trade_mode for the now-empty seat.
     function dethroneKing(hour, kingIdx) {
         window.kingDethroneIdx(hour, kingIdx || 0, null);
@@ -8892,7 +8892,7 @@
             if (kingEventCache[slotKey]) { renderKingEventLog(hour, idx); return; }
             evPanel.classList.add('open');
             evPanel.innerHTML = '<div class="hc-event-loading">Loading king trades...</div>';
-            fetch('/api/king/events/' + hour + '?king_idx=' + idx)
+            fetch('/dsh/king/events/' + hour + '?king_idx=' + idx)
                 .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
                 .then(function(d) { kingEventCache[slotKey] = (d && d.events) || d || []; renderKingEventLog(hour, idx); })
                 .catch(function() { evPanel.innerHTML = '<div class="hc-event-loading">No trades</div>'; });
@@ -8918,7 +8918,7 @@
 
     function toggleKingGlobalMode() {
         const newMode = kingState.global_mode === 'automatic' ? 'manual' : 'automatic';
-        fetch('/api/king/mode/global', {
+        fetch('/dsh/king/mode/global', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ mode: newMode }),
@@ -8944,7 +8944,7 @@
         if (evt) { evt.stopPropagation(); evt.preventDefault(); }
         const btn = document.querySelector(`[data-promote-id="${candidateId}"]`);
         if (btn) { btn.classList.add('promoting'); btn.textContent = '⏳ Promoting...'; }
-        fetch('/api/king/promote/' + candidateId, { method: 'POST' })
+        fetch('/dsh/king/promote/' + candidateId, { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) {
@@ -8964,7 +8964,7 @@
 
     function toggleBlockPromotion(candidateId, evt) {
         if (evt) { evt.stopPropagation(); evt.preventDefault(); }
-        fetch('/api/candidate/' + candidateId + '/block-promotion', { method: 'POST' })
+        fetch('/dsh/candidate/' + candidateId + '/block-promotion', { method: 'POST' })
             .then(r => r.json())
             .then(data => {
                 if (data.ok) {
@@ -9000,7 +9000,7 @@
             return;
         }
         const idx = kingIdx;
-        fetch('/api/king/pin/' + hourSlot + '/' + idx + '/' + (desired ? 1 : 0), { method: 'POST' })
+        fetch('/dsh/king/pin/' + hourSlot + '/' + idx + '/' + (desired ? 1 : 0), { method: 'POST' })
             .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(data => {
                 if (data.ok) {
@@ -9437,7 +9437,7 @@
         if (!c && !isKing) return;
         // Avg Hold = THIS strategy's own live-trade average over the trailing
         // 12 days (user directive 2026-09-27) — computed server-side in
-        // /api/strategy-scores and stashed on the candidate by
+        // /dsh/strategy-scores and stashed on the candidate by
         // renderStrategyScoresRow. '—' until it arrives, never 0s; the
         // session-only completed list no longer feeds this card.
         const holdC = c || (isKing ? ensureCandidate(rank) : null);
@@ -9581,7 +9581,7 @@
             ${kingExtraCards}`;
         }
 
-        // Render scores row. ONE source: the /api/strategy-scores fetch inside
+        // Render scores row. ONE source: the /dsh/strategy-scores fetch inside
         // renderStrategyScoresRow — the seat payload no longer feeds the score
         // row, so there is exactly one data path for it (paper AND king).
         // Live-only fields (the in-progress session score) still come off the
@@ -9605,7 +9605,7 @@
         renderStrategyScoresRow(rank, sc);
     }
 
-    // ONE source: /api/strategy-scores/{cid} carries the entire score row
+    // ONE source: /dsh/strategy-scores/{cid} carries the entire score row
     // (S1, Crown, mean/sd/n, completed_live_days, live_days_window,
     // L1-LN dailies) for paper AND
     // king detail pages alike. The old layout tried the seat payload /
@@ -9629,7 +9629,7 @@
         }
         el.dataset.scoresRank = String(rank);
 
-        fetch('/api/strategy-scores/' + cid)
+        fetch('/dsh/strategy-scores/' + cid)
             .then(function(r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
@@ -9919,7 +9919,7 @@
 
         panel.innerHTML = `<div class="hc-event-loading">Loading ${stageLabel} trades...</div>`;
 
-        fetch(`/api/session-events/${sessionId}`)
+        fetch(`/dsh/session-events/${sessionId}`)
             .then(r => r.json())
             .then(data => {
                 if (!data || data.error) {
@@ -10143,7 +10143,7 @@
         var idx = kingIdx || 0;
         var btns = document.querySelectorAll('.sell-btn');
         btns.forEach(function(b) { b.disabled = true; });
-        fetch('/api/king/' + kingHour + '/' + idx + '/positions/' + mint + '/sell', {
+        fetch('/dsh/king/' + kingHour + '/' + idx + '/positions/' + mint + '/sell', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ percent: percent })
@@ -10197,7 +10197,7 @@
 
     // End-to-end signal->sent latency breakdown for a king-REAL signal (ported
     // from the desktop dashboard). enrich_signal_latency returns latency_stages
-    // on /api/strategy/{rank}/signals; paper signals carry none so this renders
+    // on /dsh/strategy/{rank}/signals; paper signals carry none so this renders
     // nothing. The on-chain send->confirm latency is the SEPARATE TX-HISTORY
     // metric. [[project_signalcard_e2e_latency]]
     function renderLatencyStages(ls) {
@@ -10362,8 +10362,8 @@
 
         // Fire API calls in parallel for fast page load
         const [tokenResp, tradesResp] = await Promise.allSettled([
-            fetch(`/api/tokens/${mint}`),
-            fetch(`/api/trades/${mint}?limit=50`),
+            fetch(`/dsh/tokens/${mint}`),
+            fetch(`/dsh/trades/${mint}?limit=50`),
         ]);
 
         // Process token stats
@@ -10464,7 +10464,7 @@
         const btn = document.getElementById('loadMoreTrades');
         if (btn) btn.textContent = 'Loading...';
         try {
-            const resp = await fetch(`/api/trades/${selectedMint}?limit=50&before=${encodeURIComponent(oldestTradeTimestamp)}`);
+            const resp = await fetch(`/dsh/trades/${selectedMint}?limit=50&before=${encodeURIComponent(oldestTradeTimestamp)}`);
             if (!resp.ok) throw new Error('API error');
             const result = await resp.json();
             const trades = result.trades || [];
@@ -10515,7 +10515,7 @@
     // MANUAL TRADE PANEL
     // =========================================================================
 
-    const TRADE_REAL_BASE = `${window.location.protocol}//${window.location.hostname}:3004`;
+    const TRADE_REAL_BASE = '/dsh-tr';
     let manualTradeState = { solBalance: 0, tokenBalance: 0, isMayhem: false, walletPubkey: '', costBasisLamports: 0, dryRun: false };
 
     async function loadManualTradePanel(mint) {
@@ -10915,7 +10915,7 @@
     async function loadHourlyStrategies() {
         const container = document.getElementById('hourlyPanelContent');
         try {
-            const resp = await fetch('/api/hourly-strategies');
+            const resp = await fetch('/dsh/hourly-strategies');
             const data = await resp.json();
             // hours now carry summary fields only — no eligible/tested/pipeline
             // arrays. Candidate arrays are fetched per-hour on expand.
@@ -10940,7 +10940,7 @@
     // blend (1·S1 + 2·S2)/3 and the computeCombinedScore/computePipelineScore
     // helpers were deleted. crown_score is the single score; the pipeline
     // card's Optuna/Backtest columns headline s1_crown / s2_crown (stage1.crown
-    // / stage2.crown from /api/hour-candidates), raw stage scores in tooltips.
+    // / stage2.crown from /dsh/hour-candidates), raw stage scores in tooltips.
 
     // Shared card renderer
     function renderCandidateCard(s, isPipeline) {
@@ -11234,7 +11234,7 @@
         openEventLogId = candidateId;
         panel.innerHTML = '<div class="hc-event-loading">Loading events...</div>';
 
-        fetch(`/api/candidate-events/${candidateId}`)
+        fetch(`/dsh/candidate-events/${candidateId}`)
             .then(r => r.json())
             .then(data => {
                 if (!data || data.error) {
@@ -11285,7 +11285,7 @@
         openEventLogId = candidateId;
         panel.innerHTML = `<div class="hc-event-loading">Loading ${stageLabel} trades...</div>`;
 
-        fetch(`/api/session-events/${sessionId}`)
+        fetch(`/dsh/session-events/${sessionId}`)
             .then(r => r.json())
             .then(data => {
                 if (!data || data.error) {
@@ -11515,7 +11515,7 @@
         const local = getFilteredStrats(h).filter(s => String(s.id).includes(query) || String(s.strategy_rank) === query);
         if (local.length) { c.innerHTML = local.map(s => renderCandidateCard(s, false)).join(''); return; }
         c.innerHTML = `<div style="padding:10px 14px;color:var(--text-secondary);font-size:11px">Searching...</div>`;
-        fetch(`/api/hourly-strategies-search?hour=${h}&q=${encodeURIComponent(query)}`)
+        fetch(`/dsh/hourly-strategies-search?hour=${h}&q=${encodeURIComponent(query)}`)
             .then(r => r.ok ? r.json() : Promise.reject())
             .then(d => { const r = d.candidates || []; c.innerHTML = r.length ? r.map(s => renderCandidateCard(s, false)).join('') : `<div style="padding:10px 14px;color:var(--text-secondary);font-size:11px">No match</div>`; })
             .catch(() => { c.innerHTML = `<div style="padding:10px 14px;color:var(--text-secondary);font-size:11px">No match</div>`; });
@@ -11626,7 +11626,7 @@
     async function loadPipelineSummary() {
         const container = document.getElementById('pipelinePanelContent');
         try {
-            const resp = await fetch('/api/pipeline-summary');
+            const resp = await fetch('/dsh/pipeline-summary');
             const data = await resp.json();
             pipelineSummary = data.hours || {};
             pipelineSummaryLoaded = true;
@@ -11691,7 +11691,7 @@
         const totalPipeline = summary ? summary.total_pipeline : 0;
 
         if (strats.length < totalPipeline) {
-            fetch(`/api/pipeline-strategies-more?hour=${h}&offset=${strats.length}`)
+            fetch(`/dsh/pipeline-strategies-more?hour=${h}&offset=${strats.length}`)
                 .then(r => r.json())
                 .then(data => {
                     const newCandidates = data.candidates || [];
@@ -11742,7 +11742,7 @@
         const currentCount = strats.length;
 
         try {
-            const resp = await fetch(`/api/hourly-strategies-more?hour=${h}&offset=${currentCount}`);
+            const resp = await fetch(`/dsh/hourly-strategies-more?hour=${h}&offset=${currentCount}`);
             const data = await resp.json();
             const newCandidates = data.candidates || [];
             strats.push(...newCandidates);
@@ -11774,7 +11774,7 @@
             } else {
                 // Fetch this single hour's candidate cards on demand
                 cands.innerHTML = '<div style="padding:10px 14px;color:var(--text-secondary);font-size:11px">Loading...</div>';
-                fetch(`/api/hour-candidates?hour=${hour}`)
+                fetch(`/dsh/hour-candidates?hour=${hour}`)
                     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
                     .then(data => {
                         const target = hourlyData[hour] || hourlyData[String(hour)];
@@ -11841,7 +11841,7 @@
         if (pipelineExpanded[hour]) {
             // Fetch top 10 candidates on demand
             cands.innerHTML = '<div class="empty-state" style="padding:12px;font-size:11px">Loading...</div>';
-            fetch(`/api/pipeline-strategies-more?hour=${hour}&offset=0`)
+            fetch(`/dsh/pipeline-strategies-more?hour=${hour}&offset=0`)
                 .then(r => r.json())
                 .then(data => {
                     pipelineCandidates[hour] = data.candidates || [];
@@ -11888,7 +11888,7 @@
             if (kingState._pendingMode) { for (var i = 0; i < KINGS_PER_HOUR; i++) delete kingState._pendingMode[h + ':' + i]; }
             renderKingStrategies();
         };
-        fetch('/api/king/hour-trade-mode/' + h, {
+        fetch('/dsh/king/hour-trade-mode/' + h, {
             method: 'POST',
             headers: {'Content-Type': 'application/json'},
             body: JSON.stringify({trade_mode: next})
@@ -12009,7 +12009,7 @@
         if (paramsCache[cacheKey]) { renderParams(paramsCache[cacheKey]); return; }
         container.innerHTML = '<div class="empty-state" style="padding:24px">Loading...</div>';
         try {
-            const resp = await fetch(`/api/strategy-params/${rank}${kingQs}`);
+            const resp = await fetch(`/dsh/strategy-params/${rank}${kingQs}`);
             const data = await resp.json();
             if (data.error) { container.innerHTML = `<div class="empty-state" style="padding:24px">${data.error}</div>`; return; }
             paramsCache[cacheKey] = data;
@@ -12225,7 +12225,7 @@
     // ===============================================================
     async function loadInitialTokens() {
         try {
-            const resp = await fetch('/api/tokens/staged');
+            const resp = await fetch('/dsh/tokens/staged');
             const staged = await resp.json();
 
             function ingestArr(arr) {
@@ -12278,7 +12278,7 @@
     loadInitialTokens();
     fetchKingState();
     // No standing king reconcile (TUI-pull discipline, user direction):
-    // /api/king is fetched on demand — boot, the onopen heal, panel
+    // /dsh/king is fetched on demand — boot, the onopen heal, panel
     // opens, actions, tab return; WS events carry the live state. See
     // the desktop boot block for the full rationale.
 
@@ -12452,7 +12452,7 @@
     }
     async function loadNotifications(){
         try {
-            const r = await fetch('/api/notifications?resolved=false&limit=500');
+            const r = await fetch('/dsh/notifications?resolved=false&limit=500');
             const rows = await r.json();
             notifState.items.clear();
             for (const row of rows) notifState.items.set(row.fingerprint, row);
@@ -12477,27 +12477,27 @@
         notifRefreshUI();
     }
     async function notifRead(id){
-        try { await fetch(`/api/notifications/${id}/read`, {method:'POST'}); } catch(e){}
+        try { await fetch(`/dsh/notifications/${id}/read`, {method:'POST'}); } catch(e){}
         for (const r of notifState.items.values()) if (r.id===id) r.read=true;
         notifRefreshUI();
     }
     async function notifResolve(id){
-        try { await fetch(`/api/notifications/${id}/resolve`, {method:'POST'}); } catch(e){}
+        try { await fetch(`/dsh/notifications/${id}/resolve`, {method:'POST'}); } catch(e){}
         for (const [fp,r] of notifState.items) if (r.id===id) notifState.items.delete(fp);
         notifRefreshUI();
     }
     async function notifMarkAllRead(){
-        try { await fetch('/api/notifications/read-all', {method:'POST'}); } catch(e){}
+        try { await fetch('/dsh/notifications/read-all', {method:'POST'}); } catch(e){}
         for (const r of notifState.items.values()) r.read=true;
         notifRefreshUI();
     }
     async function notifClearResolved(){
-        try { await fetch('/api/notifications/resolved', {method:'DELETE'}); } catch(e){}
+        try { await fetch('/dsh/notifications/resolved', {method:'DELETE'}); } catch(e){}
         loadNotifications();
     }
     async function notifClearAll(){
         if (!confirm('Clear ALL notifications? This wipes the database, including unresolved errors.')) return;
-        try { await fetch('/api/notifications/all', {method:'DELETE'}); } catch(e){}
+        try { await fetch('/dsh/notifications/all', {method:'DELETE'}); } catch(e){}
         notifState.items.clear();
         notifRefreshUI();
     }
@@ -12522,7 +12522,7 @@
             return;
         }
         const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-        tapWs = new WebSocket(`${proto}//${location.host}/ws/tap`);
+        tapWs = new WebSocket('dsh-socket-tap');
         tapWs.onmessage = (ev)=>{ let m; try { m=JSON.parse(ev.data); } catch(e){ return; } if (m && m.type==='tap_log') addTapLine(m); };
         const sock = tapWs;
         // Server dropped /ws/tap: mirror the toggle-off UI state. No reconnect.

@@ -1,62 +1,120 @@
-// Praxis frozen-data shim: serves recorded responses locally, blocks all live network.
-// The app above never contacts the live system; every fetch resolves from __FROZEN__.
+/* Frozen snapshot loader for the Praxis demo copy.
+   Data source: data.db (SQLite), read locally with sql.js (MIT).
+   The app's fetch and WebSocket are replaced before any app script runs,
+   so nothing can reach a network: GETs resolve from the database, any other
+   method returns a canned no-op, and the socket replays the recorded frames
+   once, instantly, in order, then goes silent.
+   The page clock is pinned to the snapshot epoch: nothing ticks.
+   King action buttons (pin / make real / dethrone / stop / sells) are
+   display-only: clicks are intercepted before the app sees them. */
 (function () {
-  if (!window.__FROZEN__) return;
-  var origFetch = window.fetch ? window.fetch.bind(window) : null;
-  function norm(u) {
-    try { return new URL(u, location.href).pathname + new URL(u, location.href).search; }
-    catch (e) { return String(u); }
+  'use strict';
+  var EPOCH = 1795961692183;
+  var TOKEN_DIR = 'assets-token/';
+  var db = null;
+  var readyResolve;
+  var ready = new Promise(function (r) { readyResolve = r; });
+  var realFetch = window.fetch ? window.fetch.bind(window) : null;
+
+  // pinned clock
+  var NativeDate = window.Date;
+  class FrozenDate extends NativeDate {
+    constructor() {
+      if (arguments.length === 0) super(EPOCH); else super(...arguments);
+    }
+    static now() { return EPOCH; }
   }
-  window.fetch = function (input, init) {
-    var url = typeof input === 'string' ? input : (input && input.url) || String(input);
-    var p = norm(url);
-    var m = /^\/api\/token-image\/([^/?]+)/.exec(p);
-    if (m && window.__TOKEN_IMG && window.__TOKEN_IMG[m[1]]) {
-      return origFetch('assets-token/' + window.__TOKEN_IMG[m[1]]);
+  try { Object.defineProperty(window, 'Date', { value: FrozenDate, configurable: false }); } catch (e) {}
+
+  function q(sql, params) {
+    var res = db.exec(sql, params);
+    return res.length ? res[0].values : [];
+  }
+  function q1(sql, params) {
+    var rows = q(sql, params);
+    return rows.length ? rows[0] : null;
+  }
+
+  window.__DSH_INIT = (async function () {
+    try {
+      var SQL = await window.initSqlJs({ locateFile: function (f) { return f; } });
+      var buf = await realFetch('data.db');
+      var bytes = new Uint8Array(await buf.arrayBuffer());
+      db = new SQL.Database(bytes);
+    } catch (e) {
+      console.error('[dsh] snapshot db failed:', e);
     }
-    var method = (init && init.method) || (input && input.method) || 'GET';
+    readyResolve();
+  })();
+
+  function cleanUrl(u) {
+    var s = String(u).replace(/^https?:\/\/[^\/]+/i, '');
+    var h = s.indexOf('#');
+    if (h >= 0) s = s.slice(0, h);
+    return s;
+  }
+  async function sha1(s) {
+    var b = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s));
+    return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('').slice(0, 20);
+  }
+
+  window.fetch = async function (input, init) {
+    var method = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
     if (method !== 'GET') {
-      return Promise.resolve(new Response(JSON.stringify({ ok: true, frozen: true }), { status: 200, headers: { 'content-type': 'application/json' } }));
+      return new Response('{\"ok\":true,\"frozen\":true}', { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
-    var hit = window.__FROZEN__[p];
-    if (hit) return Promise.resolve(new Response(hit.body, { status: 200, headers: { 'content-type': hit.ct || 'application/json' } }));
-    var pathOnly = p.replace(/\?.*$/, '');
-    var keys = Object.keys(window.__FROZEN__);
-    for (var i = 0; i < keys.length; i++) {
-      if (keys[i].replace(/\?.*$/, '') === pathOnly) {
-        var h2 = window.__FROZEN__[keys[i]];
-        return Promise.resolve(new Response(h2.body, { status: 200, headers: { 'content-type': h2.ct || 'application/json' } }));
-      }
+    var url = typeof input === 'string' ? input : (input && input.url) || String(input);
+    var path = cleanUrl(url);
+    var m = /^\/dsh\/token-image\/([^\/?]+)/.exec(path);
+    if (m) {
+      var row = q1('SELECT ext FROM imgs WHERE mint = ?', [m[1]]);
+      if (row) return realFetch(TOKEN_DIR + m[1] + '.' + row[0]);
+      return new Response('', { status: 404 });
     }
-    return Promise.resolve(new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } }));
+    await ready;
+    if (!db) return new Response('{\"error\":\"no snapshot\"}', { status: 503, headers: { 'Content-Type': 'application/json' } });
+    var k = await sha1(path);
+    var hit = q1('SELECT b, ct FROM http WHERE k = ?', [k]);
+    if (hit) return new Response(hit[0], { status: 200, headers: { 'Content-Type': hit[1] || 'application/json' } });
+    return new Response('{\"error\":\"not in snapshot\"}', { status: 404, headers: { 'Content-Type': 'application/json' } });
   };
-  function FakeWS(url) {
+
+  function FrozenSocket(url) {
     var self = this;
-    self.url = url; self.readyState = 0;
-    self.onopen = null; self.onclose = null; self.onerror = null; self.onmessage = null;
-    self.addEventListener = function () {}; self.removeEventListener = function () {};
-    self.send = function () {}; self.close = function () { self.readyState = 3; };
+    this.url = String(url);
+    this.readyState = 0;
+    this.onopen = null; this.onmessage = null; this.onclose = null; this.onerror = null;
     setTimeout(function () {
       self.readyState = 1;
-      if (self.onopen) { try { self.onopen({ type: 'open' }); } catch (e) {} }
-      // replay the recorded frame stream: the app receives its frozen history once, then settles
-      var frames = null;
-      try {
-        var suffix = String(url).replace(/^wss?:\/\//, '').replace(/^[^/]+/, '');
-        if (window.__WS_FRAMES__ && window.__WS_FRAMES__[suffix]) frames = window.__WS_FRAMES__[suffix];
-      } catch (e) {}
-      if (frames) {
-        for (var i = 0; i < frames.length; i++) {
-          (function (f) {
-            setTimeout(function () {
-              if (self.readyState !== 1 || !self.onmessage) return;
-              try { self.onmessage({ data: f.d }); } catch (e) {}
-            }, Math.max(100, f.t));
-          })(frames[i]);
-        }
-      }
-    }, 50);
+      if (self.onopen) self.onopen();
+      (async function () {
+        await ready;
+        if (!db) return;
+        var rows = q('SELECT t, frame FROM ws ORDER BY seq') || [];
+        rows.forEach(function (r) {
+          setTimeout(function () {
+            if (self.readyState === 1 && self.onmessage) self.onmessage({ data: r[1] });
+          }, Math.max(0, r[0] - 30));
+        });
+      })();
+    }, 30);
   }
-  FakeWS.CONNECTING = 0; FakeWS.OPEN = 1; FakeWS.CLOSING = 2; FakeWS.CLOSED = 3;
-  window.WebSocket = FakeWS;
+  FrozenSocket.prototype.addEventListener = function () {};
+  FrozenSocket.prototype.removeEventListener = function () {};
+  FrozenSocket.prototype.send = function () {};
+  FrozenSocket.prototype.close = function () { this.readyState = 3; };
+  window.WebSocket = FrozenSocket;
+
+  var DEAD = [/makeKingReal/i, /kingDethrone/i, /kingHardStop/i, /kingSoftStop/i, /kingGoLive/i,
+    /kingCancelLive/i, /kingCherryReal/i, /kingKMoneyReal/i, /kingRetry/i, /setKingPin/i,
+    /sellPosition/i, /sellCustom/i, /SellPct/i, /walletAction/i, /setManualSellPct/i,
+    /setManualSlippage/i, /waConfirm/i, /KingGlobalMode/i];
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
+    if (!el) return;
+    var oc = el.getAttribute('onclick') || '';
+    for (var i = 0; i < DEAD.length; i++) {
+      if (DEAD[i].test(oc)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); return; }
+    }
+  }, true);
 })();

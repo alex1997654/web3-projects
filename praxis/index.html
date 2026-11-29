@@ -44,7 +44,7 @@
     figure.shot img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; transition: border-color .2s; }
     figure.shot img:hover { border-color: #2c3a4d; }
     figure.shot figcaption { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: .6rem .1rem 0; line-height: 1.5; }
-    .app-frame { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; height: 880px; margin-top: .3rem; background: #0a0e14; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .app-frame { width: 100%; height: 960px; margin-top: .3rem; background: #0a0e14; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .app-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
     .phone-demo { display: flex; justify-content: center; margin: 3.4rem 0 1rem; }
     .lf-praxis .phone-screen { padding-top: 50px; background: #0d1117; }
@@ -99,16 +99,20 @@
     </figure>
   </section>
 
-  <section class="wrap reveal" id="dashboard">
+  <section class="reveal" id="dashboard">
+    <div class="wrap">
     <div class="sec-head">
       <h2>The dashboard, live on this page</h2>
       <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down. What follows are the real interfaces, running here on a frozen snapshot of the live system: click through them, every control works, and nothing connects anywhere. Only wallet addresses are shortened and balances masked.</p>
+    </div>
+
     </div>
 
     <div class="app-frame">
       <iframe src="app/" title="Praxis desktop dashboard, frozen copy" loading="lazy"></iframe>
     </div>
 
+    <div class="wrap">
     <div class="phone-demo">
       <div class="phone-frame chrome-pwa lf-praxis">
         <div class="phone-btn phone-btn-action" title="Action Button"></div>
@@ -131,6 +135,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
