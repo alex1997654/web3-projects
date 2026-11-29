@@ -2757,7 +2757,7 @@
         </h1>
         <button id="boundaryAlertBadge" class="hourly-btn" onclick="navigateToBoundaryAlerts()"
              title="Boundary Analyser" style="display:inline-flex;align-items:center;gap:5px;">
-            Boundary Analyser <span id="boundaryAlertCount">0</span>
+                BA
         </button>
         <div id="notifBadge" class="notif-badge" style="display:none" onclick="navigateToNotifications()"
              title="Notifications — fail-loud warnings / errors / critical">
@@ -4112,7 +4112,8 @@
             if (s.critical > 0 || s.sporadic_critical > 0) hasCritical = true;
             if (s.alert > 0 || s.sporadic_alert > 0) hasAlert = true;
         }
-        document.getElementById('boundaryAlertCount').textContent = total;
+        const _bac = document.getElementById('boundaryAlertCount');
+        if (_bac) _bac.textContent = total;
         badge.style.background = total === 0 ? ''
             : hasCritical ? 'var(--red)' : hasAlert ? 'var(--orange)' : 'var(--yellow)';
     }
