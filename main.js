@@ -148,9 +148,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
         near.sort((a, b) => a.d2 - b.d2);
         for (let k = 0; k < Math.min(KNN_K, near.length); k++) {
           const m = near[k].m;
-          ctx.lineWidth = 1.4;
-          line(n.x, n.y, m.x, m.y, fl * 0.85, GREEN);
-          ctx.lineWidth = 1;
+          line(n.x, n.y, m.x, m.y, fl * 0.4, GREEN);
         }
       }
       // pointer: connect nearby nodes to the cursor
