@@ -6,6 +6,7 @@
   <title>Praxis — automated trading on Solana</title>
   <meta name="description" content="Praxis, an automated trading system for Solana built and operated by one person. Real-time Geyser ingestion, GPU strategy evaluation, tiered wallet execution with rotation, and a self-tuning loop. Screenshots and development log.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Cpath d='M4 5h8l-2.5 2.5H4zM4 8.5h5.5L7 11H4z' fill='%2314f195'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="frame/liquidframe.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -43,37 +44,11 @@
     figure.shot img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; transition: border-color .2s; }
     figure.shot img:hover { border-color: #2c3a4d; }
     figure.shot figcaption { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: .6rem .1rem 0; line-height: 1.5; }
-    .demo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.6rem; align-items: start; margin-top: .4rem; }
-    .demo-col:last-child { max-width: 400px; }
-    #desk-shot, #mob-shot { display: block; width: 100%; transition: opacity .17s ease; }
-    .browser { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 22px 55px rgba(0,0,0,.5); }
-    .browser-bar { display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; border-bottom: 1px solid var(--border); background: #0c121c; }
-    .dots { display: inline-flex; gap: 5px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; }
-    .dots i:nth-child(1) { background: #ff5f57; }
-    .dots i:nth-child(2) { background: #febc2e; }
-    .dots i:nth-child(3) { background: #28c840; }
-    .browser-title { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
-    #desk-shot { cursor: zoom-in; }
-    .iphone { display: flex; justify-content: center; padding: .5rem 0 .2rem; }
-    .phone-frame { position: relative; width: 100%; max-width: 330px; padding: 9px; border-radius: 52px; background: linear-gradient(150deg, #3b4150, #14161b 55%, #262b36); box-shadow: 0 26px 60px rgba(0,0,0,.55), inset 0 0 0 1.5px #05070a; }
-    .phone-frame::before { content: ''; position: absolute; left: -2.5px; top: 118px; width: 3px; height: 26px; border-radius: 2px; background: #2a2f3a; }
-    .phone-frame::after { content: ''; position: absolute; right: -2.5px; top: 158px; width: 3px; height: 44px; border-radius: 2px; background: #2a2f3a; }
-    .phone-screen-wrap { position: relative; border-radius: 43px; overflow: hidden; background: #000; }
-    .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 6px; background: #000; color: #fff; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; }
-    .phone-status .batt { display: inline-flex; align-items: center; gap: 5px; }
-    .phone-batt-body { display: inline-block; width: 20px; height: 10px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 3px; padding: 1.5px; }
-    .phone-batt-body::after { content: ''; display: block; width: 70%; height: 100%; background: #fff; border-radius: 1px; }
-    .phone-batt-nub { display: inline-block; width: 1.5px; height: 4px; background: rgba(255,255,255,.5); border-radius: 1px; margin-left: -1px; }
-    .phone-island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #000; border-radius: 13px; z-index: 3; }
-    .phone-home { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 96px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.75); z-index: 3; }
-    #mob-shot { cursor: zoom-in; }
-    .demo-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
-    .demo-tabs button { font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; padding: .36rem .82rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
-    .demo-tabs button:hover { border-color: #2c3a4d; color: var(--text); }
-    .demo-tabs button.active { border-color: var(--accent); color: var(--accent); background: rgba(20,241,149,.07); }
-    .demo-cap { font-family: var(--mono); font-size: .78rem; color: var(--muted); line-height: 1.55; margin: .95rem 0 0; min-height: 2.3em; }
-    @media (max-width: 880px) { .demo { grid-template-columns: 1fr; } .demo-col:last-child { max-width: 400px; margin: 0 auto; } }
+    .app-frame { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; height: 880px; margin-top: .3rem; background: #0a0e14; box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+    .app-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .phone-demo { display: flex; justify-content: center; margin: 3.4rem 0 1rem; }
+    .lf-praxis .phone-screen { padding-top: 50px; background: #0d1117; }
+    .lf-praxis .phone-screen iframe { width: 100%; height: 100%; border: 0; display: block; }
     .timeline { border-left: 1px solid var(--border); margin-left: .4rem; padding-left: 1.6rem; }
     .tl-item { position: relative; padding-bottom: 1.8rem; }
     .tl-item::before { content: ''; position: absolute; left: calc(-1.6rem - 4.5px); top: .5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -126,49 +101,35 @@
 
   <section class="wrap reveal" id="dashboard">
     <div class="sec-head">
-      <h2>The dashboard, desktop and phone</h2>
-      <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down. Click through both.</p>
+      <h2>The dashboard, live on this page</h2>
+      <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down. What follows are the real interfaces, running here on a frozen snapshot of the live system: click through them, every control works, and nothing connects anywhere. Only wallet addresses are shortened and balances masked.</p>
     </div>
 
-    <div class="demo">
-      <div class="demo-col">
-        <div class="browser">
-          <div class="browser-bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="browser-title">praxis — live dashboard</span>
-          </div>
-          <img id="desk-shot" src="shots/dash-main.webp" alt="Main dashboard view: king of the hour cards, strategy cards and telemetry strip" loading="lazy">
-        </div>
-        <div class="demo-tabs" id="desk-tabs" role="tablist" aria-label="Dashboard views">
-          <button type="button" class="active" data-img="shots/dash-main.webp" data-alt="Main dashboard view: king of the hour cards, strategy cards and telemetry strip" data-cap="The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.">Main</button>
-          <button type="button" data-img="shots/dash-strategy.webp" data-alt="Strategy page with open positions carrying candlestick charts" data-cap="Strategy page. The open position carries its own candlestick chart, PnL and entry stats; signals and completed positions run alongside.">Strategy</button>
-          <button type="button" data-img="shots/dash-draining.webp" data-alt="Draining strategy cards with live PnL headlines" data-cap="Draining cards. Live PnL headlines, equity and trade counts for every seat currently giving back gains.">Draining</button>
-          <button type="button" data-img="shots/dash-gpu.webp" data-alt="Dashboard with GPU telemetry panel overlay" data-cap="GPU telemetry. The decision kernel lives on the card; utilization and VRAM are watched from the same screen.">GPU</button>
-          <button type="button" data-img="shots/dash-explorer.webp" data-alt="Parameter and study explorer view" data-cap="Study explorer. The tuning database behind the published parameters, inspectable per strategy and per hour.">Study</button>
-        </div>
-        <p class="demo-cap" id="desk-cap">The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.</p>
-      </div>
+    <div class="app-frame">
+      <iframe src="app/" title="Praxis desktop dashboard, frozen copy" loading="lazy"></iframe>
+    </div>
 
-      <div class="demo-col">
-        <div class="iphone">
-          <div class="phone-frame">
-            <div class="phone-screen-wrap">
-              <div class="phone-status"><span>9:41</span><span class="batt"><span class="phone-batt-body"></span><span class="phone-batt-nub"></span></span></div>
-              <img id="mob-shot" src="shots/pm-main.webp" alt="The Praxis mobile app main view on a phone" loading="lazy">
-              <div class="phone-island"></div>
-              <div class="phone-home"></div>
+    <div class="phone-demo">
+      <div class="phone-frame chrome-pwa lf-praxis">
+        <div class="phone-btn phone-btn-action" title="Action Button"></div>
+        <div class="phone-btn phone-btn-volup" title="Volume Up"></div>
+        <div class="phone-btn phone-btn-voldown" title="Volume Down"></div>
+        <div class="phone-btn phone-btn-power" title="Power Button"></div>
+        <div class="phone-notch"></div>
+        <div class="phone-viewport" style="--screen-bg:#0d1117;">
+          <div class="status-bar-info">
+            <div><span>9:41</span></div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <svg width="19" height="13" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.9;"><rect x="1" y="16" width="3.5" height="5" rx="0.5"/><rect x="6.5" y="12" width="3.5" height="9" rx="0.5"/><rect x="12" y="7.5" width="3.5" height="13.5" rx="0.5"/><rect x="17.5" y="3" width="3.5" height="18" rx="0.5" opacity="0.3"/></svg>
+              <svg width="18" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.9;"><path d="M12 20h.01"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M1.5 9.5a15 15 0 0 1 21 0"/></svg>
+              <svg width="25" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px; opacity:0.9;"><rect x="1" y="5" width="18" height="14" rx="3" ry="3"/><line x1="22" y1="10" x2="22" y2="14"/><rect x="3" y="7" width="12" height="10" rx="1.5" ry="1.5" fill="currentColor"/></svg>
             </div>
           </div>
+          <div class="home-indicator-area"></div>
+          <div class="phone-screen lf-screen">
+            <iframe src="mobile/" title="Praxis mobile app, frozen copy" loading="lazy"></iframe>
+          </div>
         </div>
-        <div class="demo-tabs" id="mob-tabs" role="tablist" aria-label="Phone views">
-          <button type="button" class="active" data-img="shots/pm-main.webp" data-alt="The Praxis mobile app main view on a phone" data-cap="The main view on a phone: king hours, live seats, balance and telemetry.">Main</button>
-          <button type="button" data-img="shots/pm-strategy.webp" data-alt="A strategy page in the Praxis mobile app" data-cap="Strategy page on a phone: seat stats and the position chart at full width.">Strategy</button>
-          <button type="button" data-img="shots/pm-wallets.webp" data-alt="The wallets page in the Praxis mobile app" data-cap="Wallets: balances across the hot, relay and cold tiers.">Wallets</button>
-          <button type="button" data-img="shots/pm-transfers.webp" data-alt="The transfer history in the Praxis mobile app" data-cap="Transfers: every leg between tiers with amounts and confirm states.">Transfers</button>
-          <button type="button" data-img="shots/pm-hourly.webp" data-alt="The hourly strategy panel in the Praxis mobile app" data-cap="Hourly panel: tested and live seats grouped by hour.">Hourly</button>
-          <button type="button" data-img="shots/pm-gpu.webp" data-alt="GPU telemetry in the Praxis mobile app" data-cap="GPU telemetry on a phone.">GPU</button>
-        </div>
-        <p class="demo-cap" id="mob-cap">The main view on a phone: king hours, live seats, balance and telemetry.</p>
       </div>
     </div>
   </section>
@@ -206,7 +167,7 @@
       </div>
     </div>
     <div class="note">
-      The source stays private. Screenshots are redacted before they land here: wallet addresses and token identities are blurred, and nothing that could identify the system's wallets on chain is published.
+      The source stays private. The embedded dashboard and phone app are frozen copies of the real UI on a point-in-time data snapshot: wallet addresses are shortened to their first and last four characters, balances are masked, and nothing that could identify the system's wallets on chain is published.
     </div>
   </section>
 
@@ -215,7 +176,7 @@
   </div>
 
   <footer>
-    <div class="wrap">Hand-written HTML and CSS, no framework, no build step. Screenshots captured from the live system and redacted.</div>
+    <div class="wrap">Hand-written HTML and CSS, no framework, no build step. The embedded apps are frozen copies of the live system.</div>
   </footer>
 
   <div id="lightbox"><img src="" alt="Screenshot enlarged"></div>
@@ -227,31 +188,12 @@
 
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
-    document.querySelectorAll('figure.shot img, #desk-shot, #mob-shot').forEach((img) => {
+    document.querySelectorAll('figure.shot img').forEach((img) => {
       img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
     });
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-    function wireTabs(tabsId, imgId, capId) {
-      const tabs = document.getElementById(tabsId);
-      const img = document.getElementById(imgId);
-      const cap = document.getElementById(capId);
-      tabs.addEventListener('click', (e) => {
-        const b = e.target.closest('button');
-        if (!b || b.classList.contains('active')) return;
-        tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
-        img.style.opacity = '0';
-        setTimeout(() => {
-          img.src = b.dataset.img;
-          img.alt = b.dataset.alt;
-          cap.textContent = b.dataset.cap;
-          img.style.opacity = '1';
-        }, 170);
-      });
-    }
-    wireTabs('desk-tabs', 'desk-shot', 'desk-cap');
-    wireTabs('mob-tabs', 'mob-shot', 'mob-cap');
   </script>
 </body>
 </html>
