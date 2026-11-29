@@ -94,8 +94,8 @@
       <p>One path from chain to execution. Geyser feed on the left, execution on the right, persistence and the optimizer underneath.</p>
     </div>
     <figure class="shot">
-      <img src="shots/architecture.webp" alt="Praxis architecture diagram: Geyser ingestion, Redis event fabric, TimescaleDB persistence, live engine, GPU decision kernel, execution, and the optimizer loop" loading="lazy">
-      <figcaption>High-level architecture. The optimizer closes the loop against the same kernel the live seats run.</figcaption>
+      <img src="shots/architecture.webp?v=2" alt="Praxis architecture diagram: Geyser ingestion into Redis and TimescaleDB, the live engine with its GPU decision kernel, real-money execution through the wallet tiers, the hourly optimizer loop closing back into the live seats, and the dashboards" loading="lazy">
+      <figcaption>Every box is a live service. The optimizer closes the loop against the same kernel the live seats run.</figcaption>
     </figure>
   </section>
 
