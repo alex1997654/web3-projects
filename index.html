@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solana Rust Developer — Selected Work</title>
-  <meta name="description" content="Rust developer working on Solana at the systems level. Anchor programs, on-chain infrastructure, live devnet deployments you can verify yourself.">
+  <title>Solana Rust Developer — Praxis and Selected Work</title>
+  <meta name="description" content="Praxis, an automated trading system on Solana built by one person: real-time Geyser ingestion, GPU strategy evaluation, tiered wallet execution, a self-tuning loop. Plus Anchor programs and infrastructure with live devnet deployments.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Cpath d='M4 5h8l-2.5 2.5H4zM4 8.5h5.5L7 11H4z' fill='%2314f195'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,20 +15,26 @@
   <nav id="nav">
     <span class="mark">sol<span class="mark-dim">/</span>rust</span>
     <div class="links">
+      <a href="./praxis/">Praxis</a>
       <a href="#work">Work</a>
-      <a href="#system">Production system</a>
       <a href="#contact">Contact</a>
       <a class="gh" href="https://github.com/alex1997654/web3-projects">GitHub</a>
     </div>
   </nav>
 
   <header class="hero">
-    <p class="kicker reveal">Solana and Rust, one person, end to end</p>
-    <h1 class="reveal">Programs and infrastructure for the chain, built to be <span class="grad">verified</span>.</h1>
-    <p class="lede reveal">I write Rust at the systems level: Anchor programs with their math worked out on paper first, and the real-time ingestion and execution infrastructure around them. Every project below is deployed on devnet with its program ID printed here, so you can check it yourself, in a terminal, right now.</p>
+    <p class="kicker reveal">The main thing I build</p>
+    <h1 class="reveal">Praxis, an automated trading system on <span class="grad">Solana</span>.</h1>
+    <p class="lede reveal">It watches the chain in real time over a Geyser gRPC feed, decodes every protocol event, and scores thousands of strategy seats per second on a GPU. Winning seats trade real capital through a tiered wallet system: hot wallets trade, relays stage funds, a cold vault holds the reserve, and rotation moves keys and SOL between tiers on a schedule. A tuning loop studies live results and publishes better parameters straight to the running system. One person built it, operates it, and has carried live capital on it since 2026.</p>
+    <ul class="tags reveal hero-tags">
+      <li>26-crate Rust workspace</li>
+      <li>~640k lines of Rust</li>
+      <li>GPU decision kernel</li>
+      <li>live since 2026</li>
+    </ul>
     <div class="hero-cta reveal">
-      <a class="btn primary" href="#work">See the work</a>
-      <a class="btn ghost" href="https://github.com/alex1997654/web3-projects">Read the source</a>
+      <a class="btn primary" href="./praxis/">See it working</a>
+      <a class="btn ghost" href="#work">See the example work</a>
       <span class="live-badge" id="devnet-badge" title="Portfolio devnet payer, live balance from a public RPC">
         <span class="dot" id="devnet-dot"></span><span id="devnet-text">checking devnet…</span>
       </span>
@@ -108,21 +114,6 @@
           <a href="https://alex1997654.github.io/web3-projects/solana-token22-vesting/app/">live demo</a>
         </div>
       </article>
-    </section>
-
-    <section id="system">
-      <div class="confidential reveal">
-        <div class="card-top">
-          <span class="num">00</span>
-          <span class="chip nda">Confidential</span>
-        </div>
-        <h3>Private production system</h3>
-        <p class="desc">The work that pays for the work above. An automated trading system on Solana mainnet: a 26-crate Rust workspace, real-time ingestion over Yellowstone Geyser gRPC, protocol decoders, GPU-resident strategy evaluation, and a real execution path carrying live capital since 2026. Built and maintained by one person.</p>
-        <p class="desc muted">Source available under NDA. No wallet addresses or transaction history are published, mine or the system's.</p>
-        <div class="card-links">
-          <a href="./praxis/">screenshots and development log</a>
-        </div>
-      </div>
     </section>
 
     <section id="contact">

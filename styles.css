@@ -113,6 +113,7 @@ h3 { font-size: 1.22rem; margin: 0 0 .6rem; letter-spacing: -.01em; }
 .desc { color: var(--muted); margin: 0 0 1rem; max-width: 44rem; }
 .desc.muted { color: var(--muted); }
 
+.hero-tags { margin: 1.5rem 0 0; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0 0 1rem; }
 .tags li {
   font-family: var(--mono); font-size: .72rem; color: var(--muted);
