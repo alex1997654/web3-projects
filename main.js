@@ -106,8 +106,8 @@ document.querySelectorAll('.copy').forEach((btn) => {
     for (const [i, f] of flares) if (t - f.start > f.dur) flares.delete(i);
     if (!pointerIn && !reduced && t >= nextPulse && flares.size < 3 && nodes.length) {
       const idx = Math.floor(Math.random() * nodes.length);
-      flares.set(idx, { start: t, dur: 800 });
-      nextPulse = t + 1000 + Math.random() * 2500;
+      flares.set(idx, { start: t, dur: 1200 });
+      nextPulse = t + 900 + Math.random() * 2200;
     }
   }
 
@@ -129,7 +129,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
       const f = flares.get(i);
       const fl = f ? Math.max(0, 1 - (t - f.start) / f.dur) : 0;
       const near = pointerIn ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / KR) : 0;
-      const glow = Math.max(fl * 0.6, near * 0.8);
+      const glow = Math.max(fl * 0.8, near * 0.8);
       const base = 0.13 + 0.07 * Math.sin(t / 1300 + n.ph);
       const a = Math.max(base, glow);
       ctx.fillStyle = glow > 0.04 ? 'rgba(' + GREEN + ',' + a + ')' : 'rgba(' + SLATE + ',' + Math.min(1, a) + ')';
@@ -148,7 +148,9 @@ document.querySelectorAll('.copy').forEach((btn) => {
         near.sort((a, b) => a.d2 - b.d2);
         for (let k = 0; k < Math.min(KNN_K, near.length); k++) {
           const m = near[k].m;
-          line(n.x, n.y, m.x, m.y, fl * 0.3, GREEN);
+          ctx.lineWidth = 1.4;
+          line(n.x, n.y, m.x, m.y, fl * 0.85, GREEN);
+          ctx.lineWidth = 1;
         }
       }
       // pointer: connect nearby nodes to the cursor
