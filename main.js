@@ -61,7 +61,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
           ph: Math.random() * Math.PI * 2
         });
       }
-    const n = Math.max(3, Math.min(10, Math.round(W * H / 190000)));
+    const n = 0; // no runners: only drifting dots, pulses and cursor reaction
     for (let k = 0; k < n; k++) runners.push(spawn());
   }
 
