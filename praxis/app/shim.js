@@ -65,17 +65,18 @@
     }
     var url = typeof input === 'string' ? input : (input && input.url) || String(input);
     var path = cleanUrl(url);
-    var m = /^\/dsh\/token-image\/([^\/?]+)/.exec(path);
+    await ready;
+    var m = /^\/dsh\/token-image\/([^\/?]+)\/bytes/.exec(path);
     if (m) {
       var row = q1('SELECT ext FROM imgs WHERE mint = ?', [m[1]]);
       if (row) return realFetch(TOKEN_DIR + m[1] + '.' + row[0]);
       return new Response('', { status: 404 });
     }
-    await ready;
     if (!db) return new Response('{\"error\":\"no snapshot\"}', { status: 503, headers: { 'Content-Type': 'application/json' } });
     var k = await sha1(path);
     var hit = q1('SELECT b, ct FROM http WHERE k = ?', [k]);
     if (hit) return new Response(hit[0], { status: 200, headers: { 'Content-Type': hit[1] || 'application/json' } });
+    if (path.indexOf('/dsh/token-image/') === 0) return new Response('{\"image_url\":null}', { status: 200, headers: { 'Content-Type': 'application/json' } });
     return new Response('{\"error\":\"not in snapshot\"}', { status: 404, headers: { 'Content-Type': 'application/json' } });
   };
 

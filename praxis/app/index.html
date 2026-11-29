@@ -12349,7 +12349,7 @@
                     // Load the image THROUGH OUR SERVER — the bytes proxy
                     // fetches + caches upstream so the browser never hits
                     // third-party IPFS gateways directly.
-                    const bytesSrc = `/dsh/token-image/${mint}/bytes`;
+                    const bytesSrc = (data.image_url && !/^https?:\/\//.test(data.image_url)) ? data.image_url : `/dsh/token-image/${mint}/bytes`;
                     imageCache.set(mint, bytesSrc);
                     applyTokenImage(mint, bytesSrc);
                 } else {
