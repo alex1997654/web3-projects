@@ -43,8 +43,37 @@
     figure.shot img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; transition: border-color .2s; }
     figure.shot img:hover { border-color: #2c3a4d; }
     figure.shot figcaption { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: .6rem .1rem 0; line-height: 1.5; }
-    .pair { margin-bottom: 2.6rem; }
-    .pair .phone { max-width: 340px; margin: 1.2rem auto 0; }
+    .demo { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2.6rem; align-items: start; margin-top: .4rem; }
+    .demo-col:last-child { max-width: 400px; }
+    #desk-shot, #mob-shot { display: block; width: 100%; transition: opacity .17s ease; }
+    .browser { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--panel); box-shadow: 0 22px 55px rgba(0,0,0,.5); }
+    .browser-bar { display: flex; align-items: center; gap: .65rem; padding: .55rem .75rem; border-bottom: 1px solid var(--border); background: #0c121c; }
+    .dots { display: inline-flex; gap: 5px; }
+    .dots i { width: 9px; height: 9px; border-radius: 50%; }
+    .dots i:nth-child(1) { background: #ff5f57; }
+    .dots i:nth-child(2) { background: #febc2e; }
+    .dots i:nth-child(3) { background: #28c840; }
+    .browser-title { font-family: var(--mono); font-size: .72rem; color: var(--muted); }
+    #desk-shot { cursor: zoom-in; }
+    .iphone { display: flex; justify-content: center; padding: .5rem 0 .2rem; }
+    .phone-frame { position: relative; width: 100%; max-width: 330px; padding: 9px; border-radius: 52px; background: linear-gradient(150deg, #3b4150, #14161b 55%, #262b36); box-shadow: 0 26px 60px rgba(0,0,0,.55), inset 0 0 0 1.5px #05070a; }
+    .phone-frame::before { content: ''; position: absolute; left: -2.5px; top: 118px; width: 3px; height: 26px; border-radius: 2px; background: #2a2f3a; }
+    .phone-frame::after { content: ''; position: absolute; right: -2.5px; top: 158px; width: 3px; height: 44px; border-radius: 2px; background: #2a2f3a; }
+    .phone-screen-wrap { position: relative; border-radius: 43px; overflow: hidden; background: #000; }
+    .phone-status { display: flex; justify-content: space-between; align-items: center; padding: 8px 20px 6px; background: #000; color: #fff; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 600; }
+    .phone-status .batt { display: inline-flex; align-items: center; gap: 5px; }
+    .phone-batt-body { display: inline-block; width: 20px; height: 10px; border: 1.5px solid rgba(255,255,255,.85); border-radius: 3px; padding: 1.5px; }
+    .phone-batt-body::after { content: ''; display: block; width: 70%; height: 100%; background: #fff; border-radius: 1px; }
+    .phone-batt-nub { display: inline-block; width: 1.5px; height: 4px; background: rgba(255,255,255,.5); border-radius: 1px; margin-left: -1px; }
+    .phone-island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #000; border-radius: 13px; z-index: 3; }
+    .phone-home { position: absolute; bottom: 7px; left: 50%; transform: translateX(-50%); width: 96px; height: 4px; border-radius: 3px; background: rgba(255,255,255,.75); z-index: 3; }
+    #mob-shot { cursor: zoom-in; }
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+    .demo-tabs button { font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; padding: .36rem .82rem; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+    .demo-tabs button:hover { border-color: #2c3a4d; color: var(--text); }
+    .demo-tabs button.active { border-color: var(--accent); color: var(--accent); background: rgba(20,241,149,.07); }
+    .demo-cap { font-family: var(--mono); font-size: .78rem; color: var(--muted); line-height: 1.55; margin: .95rem 0 0; min-height: 2.3em; }
+    @media (max-width: 880px) { .demo { grid-template-columns: 1fr; } .demo-col:last-child { max-width: 400px; margin: 0 auto; } }
     .timeline { border-left: 1px solid var(--border); margin-left: .4rem; padding-left: 1.6rem; }
     .tl-item { position: relative; padding-bottom: 1.8rem; }
     .tl-item::before { content: ''; position: absolute; left: calc(-1.6rem - 4.5px); top: .5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -98,62 +127,49 @@
   <section class="wrap reveal" id="dashboard">
     <div class="sec-head">
       <h2>The dashboard, desktop and phone</h2>
-      <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down.</p>
+      <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down. Click through both.</p>
     </div>
 
-    <div class="pair">
-      <figure class="shot">
-        <img src="shots/dash-main.webp" alt="Main dashboard view: king of the hill cards, strategy cards and telemetry strip" loading="lazy">
-        <figcaption>The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.</figcaption>
-      </figure>
-      <figure class="shot phone">
-        <img src="shots/mob-main.webp" alt="The same dashboard main view on a phone" loading="lazy">
-        <figcaption>The same view on a phone.</figcaption>
-      </figure>
-    </div>
+    <div class="demo">
+      <div class="demo-col">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="browser-title">praxis — live dashboard</span>
+          </div>
+          <img id="desk-shot" src="shots/dash-main.webp" alt="Main dashboard view: king of the hour cards, strategy cards and telemetry strip" loading="lazy">
+        </div>
+        <div class="demo-tabs" id="desk-tabs" role="tablist" aria-label="Dashboard views">
+          <button type="button" class="active" data-img="shots/dash-main.webp" data-alt="Main dashboard view: king of the hour cards, strategy cards and telemetry strip" data-cap="The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.">Main</button>
+          <button type="button" data-img="shots/dash-strategy.webp" data-alt="Strategy page with open positions carrying candlestick charts" data-cap="Strategy page. The open position carries its own candlestick chart, PnL and entry stats; signals and completed positions run alongside.">Strategy</button>
+          <button type="button" data-img="shots/dash-draining.webp" data-alt="Draining strategy cards with live PnL headlines" data-cap="Draining cards. Live PnL headlines, equity and trade counts for every seat currently giving back gains.">Draining</button>
+          <button type="button" data-img="shots/dash-gpu.webp" data-alt="Dashboard with GPU telemetry panel overlay" data-cap="GPU telemetry. The decision kernel lives on the card; utilization and VRAM are watched from the same screen.">GPU</button>
+          <button type="button" data-img="shots/dash-explorer.webp" data-alt="Parameter and study explorer view" data-cap="Study explorer. The tuning database behind the published parameters, inspectable per strategy and per hour.">Study</button>
+        </div>
+        <p class="demo-cap" id="desk-cap">The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.</p>
+      </div>
 
-    <div class="pair">
-      <figure class="shot">
-        <img src="shots/dash-strategy.webp" alt="Strategy page with open positions carrying candlestick charts" loading="lazy">
-        <figcaption>Strategy page. The open position carries its own candlestick chart, PnL and entry stats; signals and completed positions run alongside.</figcaption>
-      </figure>
-      <figure class="shot phone">
-        <img src="shots/mob-strategy.webp" alt="The strategy page on a phone with the position chart at full width" loading="lazy">
-        <figcaption>Strategy page on a phone; the position chart takes the full width.</figcaption>
-      </figure>
-    </div>
-
-    <div class="pair">
-      <figure class="shot">
-        <img src="shots/dash-draining.webp" alt="Draining strategy cards with live PnL headlines" loading="lazy">
-        <figcaption>Draining cards. Live PnL headlines, equity and trade counts for every seat currently giving back gains.</figcaption>
-      </figure>
-      <figure class="shot phone">
-        <img src="shots/mob-draining.webp" alt="The draining watch on a phone" loading="lazy">
-        <figcaption>The draining watch on a phone.</figcaption>
-      </figure>
-    </div>
-
-    <div class="pair">
-      <figure class="shot">
-        <img src="shots/dash-gpu.webp" alt="Dashboard with GPU telemetry panel overlay" loading="lazy">
-        <figcaption>GPU telemetry. The decision kernel lives on the card; utilization and VRAM are watched from the same screen.</figcaption>
-      </figure>
-      <figure class="shot phone">
-        <img src="shots/mob-gpu.webp" alt="GPU telemetry on a phone" loading="lazy">
-        <figcaption>GPU telemetry on a phone.</figcaption>
-      </figure>
-    </div>
-
-    <div class="pair">
-      <figure class="shot">
-        <img src="shots/dash-explorer.webp" alt="Parameter and study explorer view" loading="lazy">
-        <figcaption>Study explorer. The tuning database behind the published parameters, inspectable per strategy and per hour.</figcaption>
-      </figure>
-      <figure class="shot phone">
-        <img src="shots/mob-explorer.webp" alt="The study explorer on a phone" loading="lazy">
-        <figcaption>The explorer on a phone.</figcaption>
-      </figure>
+      <div class="demo-col">
+        <div class="iphone">
+          <div class="phone-frame">
+            <div class="phone-screen-wrap">
+              <div class="phone-status"><span>9:41</span><span class="batt"><span class="phone-batt-body"></span><span class="phone-batt-nub"></span></span></div>
+              <img id="mob-shot" src="shots/pm-main.webp" alt="The Praxis mobile app main view on a phone" loading="lazy">
+              <div class="phone-island"></div>
+              <div class="phone-home"></div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-tabs" id="mob-tabs" role="tablist" aria-label="Phone views">
+          <button type="button" class="active" data-img="shots/pm-main.webp" data-alt="The Praxis mobile app main view on a phone" data-cap="The main view on a phone: king hours, live seats, balance and telemetry.">Main</button>
+          <button type="button" data-img="shots/pm-strategy.webp" data-alt="A strategy page in the Praxis mobile app" data-cap="Strategy page on a phone: seat stats and the position chart at full width.">Strategy</button>
+          <button type="button" data-img="shots/pm-wallets.webp" data-alt="The wallets page in the Praxis mobile app" data-cap="Wallets: balances across the hot, relay and cold tiers.">Wallets</button>
+          <button type="button" data-img="shots/pm-transfers.webp" data-alt="The transfer history in the Praxis mobile app" data-cap="Transfers: every leg between tiers with amounts and confirm states.">Transfers</button>
+          <button type="button" data-img="shots/pm-hourly.webp" data-alt="The hourly strategy panel in the Praxis mobile app" data-cap="Hourly panel: tested and live seats grouped by hour.">Hourly</button>
+          <button type="button" data-img="shots/pm-gpu.webp" data-alt="GPU telemetry in the Praxis mobile app" data-cap="GPU telemetry on a phone.">GPU</button>
+        </div>
+        <p class="demo-cap" id="mob-cap">The main view on a phone: king hours, live seats, balance and telemetry.</p>
+      </div>
     </div>
   </section>
 
@@ -211,11 +227,31 @@
 
     const lb = document.getElementById('lightbox');
     const lbImg = lb.querySelector('img');
-    document.querySelectorAll('figure.shot img').forEach((img) => {
+    document.querySelectorAll('figure.shot img, #desk-shot, #mob-shot').forEach((img) => {
       img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
     });
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    function wireTabs(tabsId, imgId, capId) {
+      const tabs = document.getElementById(tabsId);
+      const img = document.getElementById(imgId);
+      const cap = document.getElementById(capId);
+      tabs.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b || b.classList.contains('active')) return;
+        tabs.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        img.style.opacity = '0';
+        setTimeout(() => {
+          img.src = b.dataset.img;
+          img.alt = b.dataset.alt;
+          cap.textContent = b.dataset.cap;
+          img.style.opacity = '1';
+        }, 170);
+      });
+    }
+    wireTabs('desk-tabs', 'desk-shot', 'desk-cap');
+    wireTabs('mob-tabs', 'mob-shot', 'mob-cap');
   </script>
 </body>
 </html>
