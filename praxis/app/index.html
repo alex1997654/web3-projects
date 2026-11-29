@@ -3183,10 +3183,10 @@
             Praxis Live Dashboard
         </h1>
         <div style="display:flex;align-items:center;gap:12px;">
-            <div id="boundaryAlertBadge" class="boundary-badge" onclick="navigateToBoundaryAlerts()"
-                 title="Boundary Analyser" style="display:flex;background:var(--bg-tertiary);">
-                ⚠ <span id="boundaryAlertCount">0</span>
-            </div>
+            <button id="boundaryAlertBadge" class="hourly-btn" onclick="navigateToBoundaryAlerts()"
+                 title="Boundary Analyser" style="display:inline-flex;align-items:center;gap:5px;">
+                Boundary Analyser <span id="boundaryAlertCount">0</span>
+            </button>
             <div id="notifBadge" class="notif-badge" style="display:none" onclick="toggleNotifPanel(event)"
                  title="Notifications Centre — every fail-loud warning / error / critical">
                 🔔 <span id="notifCount">0</span>
@@ -5808,7 +5808,7 @@
             // set (subscribe push seeds the page; set changes + lag resync keep
             // it true) — no REST, no timer, no value race (2026-11-16 flicker
             // fix: REST had priced off the trade fill ratio).
-            if (kingViewHourSlot !== new Date().getUTCHours()) {
+            if (kingViewHourSlot !== -1) {
                 fetchKingPositions(kingViewHourSlot, selectedKingIdx, kingViewMode);
                 startSeatRefreshTimer();
             } else {
@@ -6155,7 +6155,7 @@
             if (s.alert > 0) hasAlert = true;
         }
         document.getElementById('boundaryAlertCount').textContent = total;
-        badge.style.background = total === 0 ? 'var(--bg-tertiary)'
+        badge.style.background = total === 0 ? ''
             : hasCritical ? 'var(--red)' : hasAlert ? 'var(--orange)' : 'var(--yellow)';
     }
 

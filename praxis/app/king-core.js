@@ -444,7 +444,7 @@ function fetchKingPositions(hourSlot, kingIdx, mode) {
             ? (isShadowRank(selectedCandidate) ? shadowIdxForRank(selectedCandidate) : kingIdxForRank(selectedCandidate))
             : 0);
     const rank = kingSeatRankFor(hourSlot, idx, m);
-    return fetch('/api/king/' + hourSlot + '/' + idx + '/positions' + (m === 'shadow' ? '?mode=shadow' : ''))
+    return fetch('/dsh/king/' + hourSlot + '/' + idx + '/positions' + (m === 'shadow' ? '?mode=shadow' : ''))
         .then(function(r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.json();

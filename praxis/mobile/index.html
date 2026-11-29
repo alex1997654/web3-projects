@@ -2755,10 +2755,10 @@
             <div id="statusIndicator" class="status-indicator"></div>
             Praxis Mobile
         </h1>
-        <div id="boundaryAlertBadge" class="boundary-badge" onclick="navigateToBoundaryAlerts()"
-             title="Boundary alerts" style="display:flex;background:var(--bg-tertiary);">
-            ⚠ <span id="boundaryAlertCount">0</span>
-        </div>
+        <button id="boundaryAlertBadge" class="hourly-btn" onclick="navigateToBoundaryAlerts()"
+             title="Boundary Analyser" style="display:inline-flex;align-items:center;gap:5px;">
+            Boundary Analyser <span id="boundaryAlertCount">0</span>
+        </button>
         <div id="notifBadge" class="notif-badge" style="display:none" onclick="navigateToNotifications()"
              title="Notifications — fail-loud warnings / errors / critical">
             🔔 <span id="notifCount">0</span>
@@ -2853,14 +2853,7 @@
                         <span style="color:var(--text-muted);margin-left:4px;">DT:</span>
                         <span style="color:#f97316;font-weight:600;" id="dtCount">0</span>
                     </div>
-                    <div class="scripts-wrapper" id="scriptsWrapper">
-                        <button class="scripts-btn idle" id="scriptsBtn" onclick="toggleScriptsDropdown(event)">
-                            Scripts <span class="scripts-arrow" id="scriptsArrow">▾</span>
-                        </button>
-                        <div class="scripts-dropdown" id="scriptsDropdown">
-                            <div id="scriptsListContainer" style="font-size:10px;color:var(--text-secondary);">Loading…</div>
-                        </div>
-                    </div>
+
                 </div>
                 <div class="geyser-row geyser-row-secondary">
                     <div class="gpu-health" id="gpuHealth" title="GPU — click for live telemetry" onclick="toggleGpuPanel()" style="cursor:pointer">
@@ -4120,7 +4113,7 @@
             if (s.alert > 0 || s.sporadic_alert > 0) hasAlert = true;
         }
         document.getElementById('boundaryAlertCount').textContent = total;
-        badge.style.background = total === 0 ? 'var(--bg-tertiary)'
+        badge.style.background = total === 0 ? ''
             : hasCritical ? 'var(--red)' : hasAlert ? 'var(--orange)' : 'var(--yellow)';
     }
 
