@@ -9,7 +9,7 @@
    display-only: clicks are intercepted before the app sees them. */
 (function () {
   'use strict';
-  var EPOCH = 1795961692183;
+  var EPOCH = 1795970371679;
   var TOKEN_DIR = 'assets-token/';
   var db = null;
   var readyResolve;
