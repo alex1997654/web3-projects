@@ -3184,14 +3184,14 @@
         </h1>
         <div style="display:flex;align-items:center;gap:12px;">
             <div id="boundaryAlertBadge" class="boundary-badge" onclick="navigateToBoundaryAlerts()"
-                 title="Parameter boundary alerts" style="display:flex;background:var(--bg-tertiary);">
+                 title="Boundary Analyser" style="display:flex;background:var(--bg-tertiary);">
                 ⚠ <span id="boundaryAlertCount">0</span>
             </div>
-            <div id="notifBadge" class="notif-badge" onclick="toggleNotifPanel(event)"
+            <div id="notifBadge" class="notif-badge" style="display:none" onclick="toggleNotifPanel(event)"
                  title="Notifications Centre — every fail-loud warning / error / critical">
                 🔔 <span id="notifCount">0</span>
             </div>
-            <div id="notifPanel" class="notif-panel" onclick="event.stopPropagation()">
+            <div id="notifPanel" class="notif-panel" style="display:none" onclick="event.stopPropagation()">
                 <div class="notif-head">
                     <div class="notif-head-row">
                         <span class="notif-head-title">Notifications</span>
@@ -3231,7 +3231,6 @@
                 <button type="button" id="balanceEyeBtn" class="balance-eye-btn" onclick="toggleBalanceVisibility(event)"
                         title="Hide balance" aria-label="Hide balance"></button>
             </div>
-            <button class="hourly-btn" onclick="navigateToStudyExplorer()">All Parameters</button>
             <button class="hourly-btn" onclick="toggleHourlyPanel()">Hourly Strategies</button>
             <div class="connection-info">
                 <span id="connectionStatus">Connecting...</span>
@@ -3604,7 +3603,7 @@
     <div id="boundaryAlertsPage" class="page">
         <div class="page-header">
             <div class="back-button" onclick="navigateToMain()">&lt; Back</div>
-            <h2 onclick="toggleTitleDropdown(event)" style="cursor:pointer;position:relative">Parameter Boundary Alerts<div class="all-dropdown-menu" id="titleDropdownMenu" style="top:100%;left:0;right:auto;min-width:160px;"><button onclick="resolveHourAlerts();event.stopPropagation()">✓ Apply Hour</button><button class="danger" onclick="deleteHourAlerts();event.stopPropagation()">✕ Dismiss Hour</button><button onclick="resolveAllHoursBoundaryAlerts();event.stopPropagation()">✓ Apply All Hours</button><button class="danger" onclick="deleteAllHoursBoundaryAlerts();event.stopPropagation()">✕ Dismiss All Hours</button></div></h2>
+            <h2 onclick="toggleTitleDropdown(event)" style="cursor:pointer;position:relative">Boundary Analyser<div class="all-dropdown-menu" id="titleDropdownMenu" style="top:100%;left:0;right:auto;min-width:160px;"><button onclick="resolveHourAlerts();event.stopPropagation()">✓ Apply Hour</button><button class="danger" onclick="deleteHourAlerts();event.stopPropagation()">✕ Dismiss Hour</button><button onclick="resolveAllHoursBoundaryAlerts();event.stopPropagation()">✓ Apply All Hours</button><button class="danger" onclick="deleteAllHoursBoundaryAlerts();event.stopPropagation()">✕ Dismiss All Hours</button></div></h2>
         </div>
         <div class="boundary-summary" id="boundarySummary"></div>
         <div class="boundary-category-tabs" id="boundaryCategoryTabs"></div>
@@ -3700,7 +3699,7 @@
     <div id="studyExplorerPage" class="page">
         <div class="page-header">
             <div class="back-button" onclick="navigateToMain()">&lt; Back</div>
-            <h2>All Parameters</h2>
+            <h2>Parameters</h2>
         </div>
         <div id="seHourTabs" class="boundary-hour-tabs"></div>
         <div id="seProtoTabs" class="se-proto-tabs"></div>
