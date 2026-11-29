@@ -30,7 +30,6 @@
     header.hero { padding: 4.2rem 0 2.4rem; }
     .kicker { font-family: var(--mono); color: var(--accent); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; margin: 0 0 1rem; }
     h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.12; margin: 0 0 1.2rem; }
-    .grad { background: linear-gradient(92deg, #14f195, #9945ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .lede { color: var(--muted); max-width: 47rem; font-size: 1.06rem; margin-bottom: 1.1rem; }
     .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 2.4rem 0 0; }
     .stat { background: var(--panel); padding: 1rem 1.1rem; }
@@ -44,9 +43,8 @@
     figure.shot img { width: 100%; display: block; border: 1px solid var(--border); border-radius: 8px; cursor: zoom-in; transition: border-color .2s; }
     figure.shot img:hover { border-color: #2c3a4d; }
     figure.shot figcaption { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: .6rem .1rem 0; line-height: 1.5; }
-    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .wide { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1.5rem; }
-    @media (max-width: 820px) { .cols, .wide { grid-template-columns: 1fr; } }
+    .pair { margin-bottom: 2.6rem; }
+    .pair .phone { max-width: 340px; margin: 1.2rem auto 0; }
     .timeline { border-left: 1px solid var(--border); margin-left: .4rem; padding-left: 1.6rem; }
     .tl-item { position: relative; padding-bottom: 1.8rem; }
     .tl-item::before { content: ''; position: absolute; left: calc(-1.6rem - 4.5px); top: .5rem; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
@@ -97,90 +95,64 @@
     </figure>
   </section>
 
-  <section class="wrap reveal" id="chain">
+  <section class="wrap reveal" id="dashboard">
     <div class="sec-head">
-      <h2>The chain, in real time</h2>
-      <p>Four live token streams straight off the firehose, and a native candlestick chart per token. Windows are trade-anchored, so quiet spells never fabricate a bar.</p>
+      <h2>The dashboard, desktop and phone</h2>
+      <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down.</p>
     </div>
-    <div class="cols">
-      <figure class="shot">
-        <img src="shots/tui-tokens.webp" alt="Terminal screener with four token tables: new pairs, final stretch, migrated, native AMM" loading="lazy">
-        <figcaption>The screener. New pairs, final stretch, migrated, and native AMM columns side by side, with feed latency and GPU load on the telemetry line above.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="shots/tui-token.webp" alt="Token detail page with a native candlestick chart and trade tape" loading="lazy">
-        <figcaption>Token page. Candles at 1s on the market-cap axis, OHLC summary, the trade tape, and wallet analytics in the stats block.</figcaption>
-      </figure>
-    </div>
-  </section>
 
-  <section class="wrap reveal" id="seats">
-    <div class="sec-head">
-      <h2>Strategy seats and execution</h2>
-      <p>Every seat is a strategy instance with its own equity. Open positions carry their own chart, sized against live candles with the same chart engine the terminal uses. Seats that give back their gains surface as draining cards with live PnL headlines.</p>
+    <div class="pair">
+      <figure class="shot">
+        <img src="shots/dash-main.webp" alt="Main dashboard view: king of the hill cards, strategy cards and telemetry strip" loading="lazy">
+        <figcaption>The main view. King-of-the-hour cards, live strategy seats, the draining watch, and the telemetry strip across the top: events per second, feed latency, GPU, disk.</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <img src="shots/mob-main.webp" alt="The same dashboard main view on a phone" loading="lazy">
+        <figcaption>The same view on a phone.</figcaption>
+      </figure>
     </div>
-    <div class="wide">
+
+    <div class="pair">
       <figure class="shot">
         <img src="shots/dash-strategy.webp" alt="Strategy page with open positions carrying candlestick charts" loading="lazy">
-        <figcaption>Strategy page. The open position holds its own chart, PnL and entry stats; signals and completed positions run alongside.</figcaption>
+        <figcaption>Strategy page. The open position carries its own candlestick chart, PnL and entry stats; signals and completed positions run alongside.</figcaption>
       </figure>
+      <figure class="shot phone">
+        <img src="shots/mob-strategy.webp" alt="The strategy page on a phone with the position chart at full width" loading="lazy">
+        <figcaption>Strategy page on a phone; the position chart takes the full width.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
       <figure class="shot">
         <img src="shots/dash-draining.webp" alt="Draining strategy cards with live PnL headlines" loading="lazy">
         <figcaption>Draining cards. Live PnL headlines, equity and trade counts for every seat currently giving back gains.</figcaption>
       </figure>
-    </div>
-    <div class="cols">
-      <figure class="shot">
-        <img src="shots/tui-strategies.webp" alt="Strategies table with scores and rankings" loading="lazy">
-        <figcaption>Live strategies. Fourteen thousand seats tracked, scored and ranked: PnL, crown, S1, win/loss per seat.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="shots/tui-king.webp" alt="King of the hill seat cards with pnl sparklines" loading="lazy">
-        <figcaption>King of the hill. The current hour's best seats, with pnl sparklines and equity per card.</figcaption>
+      <figure class="shot phone">
+        <img src="shots/mob-draining.webp" alt="The draining watch on a phone" loading="lazy">
+        <figcaption>The draining watch on a phone.</figcaption>
       </figure>
     </div>
-  </section>
 
-  <section class="wrap reveal" id="wallets">
-    <div class="sec-head">
-      <h2>Wallets: tiers, rotation, transfers</h2>
-      <p>Hot wallets trade, relays stage, the cold vault holds the reserve. Keys rotate between tiers on a schedule, and transfers sweep SOL between tiers automatically. Every leg is a row in the ledger.</p>
-    </div>
-    <div class="cols">
-      <figure class="shot">
-        <img src="shots/tui-wallets.webp" alt="Wallet tier table with cold, relay and hot wallets and the rotation strip" loading="lazy">
-        <figcaption>Tier table. COLD, RELAY and HOT wallets with balances, bags and status; the rotation schedule runs along the top.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="shots/tui-wallet-transfers.webp" alt="Wallet transfer ledger between tiers" loading="lazy">
-        <figcaption>Transfers. The ledger of funds moving between tiers, every sweep recorded with its slot and amount.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="wrap reveal" id="operator">
-    <div class="sec-head">
-      <h2>Operator views</h2>
-      <p>The served dashboard and the terminal mirror each other. Hourly reviews, the tuning database, and GPU telemetry all live on the same screen the system runs from.</p>
-    </div>
-    <div class="wide">
-      <figure class="shot">
-        <img src="shots/dash-main.webp" alt="Web dashboard with king hour cards, strategy cards and telemetry strip" loading="lazy">
-        <figcaption>Main dashboard. King hour cards on top, live strategy cards below, telemetry strip across: events per second, feed latency, GPU, disk.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="shots/tui-hourly.webp" alt="Hourly strategy review with per-hour scores" loading="lazy">
-        <figcaption>Hourly review. Per-hour scores across the day; candidates, tested strategies and the pipeline in sub-tabs.</figcaption>
-      </figure>
-    </div>
-    <div class="cols">
+    <div class="pair">
       <figure class="shot">
         <img src="shots/dash-gpu.webp" alt="Dashboard with GPU telemetry panel overlay" loading="lazy">
         <figcaption>GPU telemetry. The decision kernel lives on the card; utilization and VRAM are watched from the same screen.</figcaption>
       </figure>
+      <figure class="shot phone">
+        <img src="shots/mob-gpu.webp" alt="GPU telemetry on a phone" loading="lazy">
+        <figcaption>GPU telemetry on a phone.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pair">
       <figure class="shot">
         <img src="shots/dash-explorer.webp" alt="Parameter and study explorer view" loading="lazy">
         <figcaption>Study explorer. The tuning database behind the published parameters, inspectable per strategy and per hour.</figcaption>
+      </figure>
+      <figure class="shot phone">
+        <img src="shots/mob-explorer.webp" alt="The study explorer on a phone" loading="lazy">
+        <figcaption>The explorer on a phone.</figcaption>
       </figure>
     </div>
   </section>
@@ -208,13 +180,13 @@
       </div>
       <div class="tl-item">
         <span class="tl-date">2026 · OCTOBER</span>
-        <h3>A terminal client</h3>
-        <p>praxis-tui: a ratatui front end that speaks only the existing WebSocket and REST surfaces, adding eighth-block candlesticks and a trade-anchored chart model. Zero new production logic. King stop-simulation studies and another parity audit close the month.</p>
+        <h3>Watching everything</h3>
+        <p>King stop-simulation studies and another parity audit close the month. Boundary alerts get their own review loop, and the hourly strategy review becomes part of the operating day.</p>
       </div>
       <div class="tl-item">
         <span class="tl-date">2026 · NOVEMBER</span>
         <h3>Closing the loop</h3>
-        <p>The cherry tuner's publish step now re-stamps the serve path, so what was tuned is exactly what runs. Rank bands renumber above a doubled paper band. A position-persistor regression from a bad merge is found and reverted, and the promotion cap moves to configuration. The same chart engine now renders open positions on strategy pages in both the terminal and the web dashboard.</p>
+        <p>The cherry tuner's publish step now re-stamps the serve path, so what was tuned is exactly what runs. Rank bands renumber above a doubled paper band. A position-persistor regression from a bad merge is found and reverted, and the promotion cap moves to configuration. Open positions now carry their own charts on the strategy pages.</p>
       </div>
     </div>
     <div class="note">

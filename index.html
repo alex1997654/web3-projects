@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <nav id="nav">
@@ -24,9 +24,11 @@
 
   <header class="hero">
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <p class="kicker reveal">Portfolio</p>
-    <h1 class="reveal">Hello, I'm Alessandro.</h1>
-    <p class="lede reveal">I'm a blockchain, AI/ML and web developer. I build trading systems and on-chain programs, train the models that drive them, and write the web interfaces around them. I run what I build.</p>
+    <div class="hero-inner">
+      <p class="kicker reveal">Portfolio</p>
+      <h1 class="reveal">Hello, I'm Alessandro.</h1>
+      <p class="lede reveal">I'm a blockchain, AI/ML and web developer. I build trading systems and on-chain programs, train the models that drive them, and write the web interfaces around them. I run what I build.</p>
+    </div>
   </header>
 
   <main>
@@ -56,7 +58,7 @@
 
       <div class="projects-grid">
         <article class="proj reveal">
-          <div class="proj-img"><img src="assets/cards/praxis.webp" alt="Praxis live dashboard: king of the hill cards, strategy cards and telemetry strip" loading="lazy"></div>
+          <div class="proj-img"><img src="assets/cards/praxis-card.webp" alt="Praxis live dashboard: king of the hill cards, strategy cards and telemetry strip" loading="lazy"></div>
           <div class="proj-body">
             <div class="card-top">
               <span class="num">01</span>
@@ -171,6 +173,6 @@
     <span class="muted">Hand-written HTML, CSS and a little JavaScript. No framework, no build step, no tracking. The devnet badge at the top is a real RPC call.</span>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

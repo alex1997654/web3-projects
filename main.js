@@ -45,18 +45,23 @@ document.querySelectorAll('.copy').forEach((btn) => {
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     nodes = []; runners = []; flares.clear();
-    const gap = W < 640 ? 74 : 88;
+    const gap = W < 640 ? 37 : 44;
     const jit = Math.round(gap * 0.24);
     rows = Math.floor(H / gap) + 1;
     cols = Math.floor(W / gap) + 1;
     for (let i = 0; i < rows; i++)
-      for (let j = 0; j < cols; j++)
+      for (let j = 0; j < cols; j++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 0.04 + Math.random() * 0.09;
         nodes.push({
           x: j * gap + (Math.random() - 0.5) * jit * 2,
           y: i * gap + (Math.random() - 0.5) * jit * 2,
+          dx: Math.cos(ang) * spd,
+          dy: Math.sin(ang) * spd,
           ph: Math.random() * Math.PI * 2
         });
-    const n = Math.max(10, Math.min(26, Math.round(W * H / 52000)));
+      }
+    const n = Math.max(12, Math.min(34, Math.round(W * H / 40000)));
     for (let k = 0; k < n; k++) runners.push(spawn());
   }
 
@@ -69,22 +74,27 @@ document.querySelectorAll('.copy').forEach((btn) => {
     const from = Math.floor(Math.random() * nodes.length);
     const nb = neighbors(from);
     const to = nb[Math.floor(Math.random() * nb.length)];
-    return { from, to, prog: Math.random(), speed: 0.006 + Math.random() * 0.008, trail: [] };
+    return { from, to, prog: Math.random(), speed: 0.003 + Math.random() * 0.004, trail: [] };
   }
 
   function step(t) {
+    for (const n of nodes) {
+      n.x += n.dx; n.y += n.dy;
+      if (n.x < -12) n.x = W + 12; else if (n.x > W + 12) n.x = -12;
+      if (n.y < -12) n.y = H + 12; else if (n.y > H + 12) n.y = -12;
+    }
     for (let r = 0; r < runners.length; r++) {
       const rn = runners[r];
       rn.prog += rn.speed;
       if (rn.prog >= 1) {
         // arrive: flare the node, pick next hop with a directional bias
-        flares.set(rn.to, { start: t, dur: 900 });
+        flares.set(rn.to, { start: t, dur: 550 });
         const nb = neighbors(rn.to).filter((v) => v !== rn.from);
         const from = rn.from;
         rn.from = rn.to;
         rn.to = (nb.length && Math.random() < 0.75) ? nb[Math.floor(Math.random() * nb.length)] : from;
         rn.prog = 0;
-        rn.speed = 0.006 + Math.random() * 0.008;
+        rn.speed = 0.003 + Math.random() * 0.004;
       }
       const a = nodes[rn.from], b = nodes[rn.to];
       const x = a.x + (b.x - a.x) * rn.prog;
@@ -95,8 +105,8 @@ document.querySelectorAll('.copy').forEach((btn) => {
     for (const [i, f] of flares) if (t - f.start > f.dur) flares.delete(i);
     if (!pointerIn && !reduced && t >= nextPulse && flares.size < 3 && nodes.length) {
       const idx = Math.floor(Math.random() * nodes.length);
-      flares.set(idx, { start: t, dur: 1300 });
-      nextPulse = t + 800 + Math.random() * 2100;
+      flares.set(idx, { start: t, dur: 800 });
+      nextPulse = t + 1000 + Math.random() * 2500;
     }
   }
 
@@ -117,18 +127,20 @@ document.querySelectorAll('.copy').forEach((btn) => {
       const f = flares.get(i);
       const fl = f ? Math.max(0, 1 - (t - f.start) / f.dur) : 0;
       const near = pointerIn ? Math.max(0, 1 - Math.hypot(n.x - mouse.x, n.y - mouse.y) / 170) : 0;
-      const glow = Math.max(fl * 0.9, near * 0.8);
-      const base = 0.1 + 0.06 * Math.sin(t / 1300 + n.ph);
+      const glow = Math.max(fl * 0.6, near * 0.8);
+      const base = 0.16 + 0.08 * Math.sin(t / 1300 + n.ph);
       const a = Math.max(base, glow);
-      ctx.fillStyle = glow > 0.04 ? 'rgba(' + GREEN + ',' + a + ')' : 'rgba(' + SLATE + ',' + a * 0.9 + ')';
+      ctx.fillStyle = glow > 0.04 ? 'rgba(' + GREEN + ',' + a + ')' : 'rgba(' + SLATE + ',' + Math.min(1, a) + ')';
       ctx.beginPath();
-      ctx.arc(n.x, n.y, 1.3 + glow * 1.6, 0, Math.PI * 2);
+      ctx.arc(n.x, n.y, 1.5 + glow * 1.6, 0, Math.PI * 2);
       ctx.fill();
-      // flare pulse: light edges to neighbors
+      // flare pulse: light two edges only, small and tight
       if (fl > 0.05) {
-        for (const nb of neighbors(i)) {
+        const gi = Math.floor(i / cols), gj = i % cols;
+        for (const nb of [nid(gi, gj + 1), nid(gi + 1, gj)]) {
+          if (nb < 0) continue;
           const m = nodes[nb];
-          line(n.x, n.y, m.x, m.y, fl * 0.35, GREEN);
+          line(n.x, n.y, m.x, m.y, fl * 0.2, GREEN);
         }
       }
       // pointer: connect nearby nodes to the cursor
@@ -138,7 +150,7 @@ document.querySelectorAll('.copy').forEach((btn) => {
     for (const rn of runners) {
       const tr = rn.trail;
       for (let k = 1; k < tr.length; k++) {
-        const a = (k / tr.length) * 0.35;
+        const a = (k / tr.length) * 0.55;
         line(tr[k - 1].x, tr[k - 1].y, tr[k].x, tr[k].y, a, GREEN);
       }
       if (tr.length) {
