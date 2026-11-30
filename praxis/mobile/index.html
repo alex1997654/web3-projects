@@ -4047,14 +4047,24 @@
         if (ws && ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify({ type: 'subscribe_token', data: { mint: mint } }));
         }
-        loadTokenDetail(mint);
-        // Leaving the strategy page: park the position-card charts (the
-        // token page mounts its own full chart below).
-        if (window.TuiPosCharts) window.TuiPosCharts.unmount();
-        // WASM TUI-parity chart: same core as the praxis-tui token page.
-        if (window.TuiChart) {
-            window.TuiChart.mount(mint, { container: 'tokenChartMount', heightCss: '38vh', cellH: 14 });
-        }
+        // Chart mounts after loadTokenDetail settles so st.birth is set
+        // from the recorded created_at before the first klines fetch —
+        // otherwise the initial request goes out with from=0 and misses
+        // the snapshot's birth-anchored klines key.
+        loadTokenDetail(mint).then(() => {
+            // Leaving the strategy page: park the position-card charts (the
+            // token page mounts its own full chart below).
+            if (window.TuiPosCharts) window.TuiPosCharts.unmount();
+            // WASM TUI-parity chart: same core as the praxis-tui token page.
+            // Birth rides the mount options (mount() resets chart state),
+            // so the first klines fetch is anchored at created_at instead
+            // of from=0.
+            if (window.TuiChart) {
+                let b = tokens.get(mint) && tokens.get(mint).created_at;
+                if (typeof b === 'string') b = new Date(b).getTime() / 1000;
+                window.TuiChart.mount(mint, { container: 'tokenChartMount', heightCss: '38vh', cellH: 14, birth: (typeof b === 'number' && b > 0) ? Math.floor(b) : null });
+            }
+        });
     }
 
     function navigateBack() {
