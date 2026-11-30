@@ -118,7 +118,9 @@
             scheduleRender();
         }).catch(function (e) {
             // No fallback: surface the failure, keep whatever is loaded.
-            setStatus('klines failed: ' + (e && e.message ? e.message : e));
+            var m = String(e && e.message ? e.message : e);
+            // unknown mint in this snapshot: degrade quietly, not orange
+            setStatus(/404/.test(m) ? 'no recorded history in this snapshot' : 'klines failed: ' + m);
         });
     }
 
@@ -413,7 +415,7 @@
                 fitCanvas();
                 var cols = st.renderer.cols;
                 var rows = st.renderer.rows;
-                if (cols < 40 || rows < 8) {
+                if (cols < 24 || rows < 8) { // TUI fits ~20 cols; phone frames are ~34
                     setStatus('chart pane too small');
                     return;
                 }
