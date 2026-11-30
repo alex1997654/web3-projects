@@ -38,7 +38,7 @@
   window.__DSH_INIT = (async function () {
     try {
       var SQL = await window.initSqlJs({ locateFile: function (f) { return f; } });
-      var buf = await realFetch('data.db?v=' + (window.__DSH_DB_REV || '1'));
+      var buf = await realFetch('../app/data.db?v=' + (window.__DSH_DB_REV || '1'));
       var bytes = new Uint8Array(await buf.arrayBuffer());
       db = new SQL.Database(bytes);
     } catch (e) {
