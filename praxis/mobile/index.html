@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- frozen copy: data shim loads before everything else -->
     <script src="sql-wasm.js"></script>
-    <script>window.__DSH_DB_REV="cdb4d1f105";</script>
+    <script>window.__DSH_DB_REV="82470a2f59";</script>
     
     <script src="shim.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -11491,13 +11491,13 @@
         const viableTotal = hourData ? (hourData.viable_tested || 0) : 0;
         const viableStrats = hourData ? (hourData.tested || []) : [];
         const tab = hourlyFilter[h] || 'all';
-        const limit = testedLoadCount[h] || PAGE_SIZE;
+        const limit = Math.min(testedLoadCount[h] || PAGE_SIZE, 30);
         const visible = strats.slice(0, limit);
         let html = '';
         for (const s of visible) html += renderCandidateCard(s, false);
         const hasMoreLocal = strats.length > limit;
         const hasMoreServer = (tab === 'all' || tab === 'viable') && viableStrats.length < viableTotal;
-        if (hasMoreLocal || hasMoreServer) {
+        if ((hasMoreLocal || hasMoreServer) && limit < 30) {
             const totalAvail = hasMoreServer ? viableTotal : strats.length;
             const remaining = totalAvail - visible.length;
             html += `<button class="load-more-btn" onclick="event.stopPropagation();loadMoreTested(${h})">Load ${Math.min(PAGE_SIZE, remaining)} more (${visible.length}/${totalAvail})</button>`;
@@ -11609,12 +11609,12 @@
             // Only render candidate cards when the hour is expanded — collapsed
             // hours have no candidate arrays loaded.
             if (isExpanded) {
-                const testedLimit = testedLoadCount[h] || PAGE_SIZE;
+                const testedLimit = Math.min(testedLoadCount[h] || PAGE_SIZE, 30);
                 const testedVisible = filteredStrats.slice(0, testedLimit);
                 for (const s of testedVisible) html += renderCandidateCard(s, false);
                 const hasMoreLocalT = filteredStrats.length > testedLimit;
                 const hasMoreServerT = (activeTab === 'all' || activeTab === 'viable') && viableStrats.length < viableTotal;
-                if (hasMoreLocalT || hasMoreServerT) {
+                if ((hasMoreLocalT || hasMoreServerT) && testedLimit < 30) {
                     const totalAvailT = hasMoreServerT ? viableTotal : filteredStrats.length;
                     const remainingT = totalAvailT - testedVisible.length;
                     html += `<button class="load-more-btn" onclick="event.stopPropagation();loadMoreTested(${h})">Load ${Math.min(PAGE_SIZE, remainingT)} more (${testedVisible.length}/${totalAvailT})</button>`;
@@ -11729,16 +11729,16 @@
 
     function loadMoreTested(h) {
         const strats = getFilteredStrats(h);
-        const limit = testedLoadCount[h] || PAGE_SIZE;
+        const limit = Math.min(testedLoadCount[h] || PAGE_SIZE, 30);
         const hourData = hourlyData[h] || hourlyData[String(h)];
         const viableStrats = hourData ? (hourData.tested || []) : [];
         const viableTotal = hourData ? (hourData.viable_tested || 0) : 0;
 
         if (limit >= strats.length && viableStrats.length < viableTotal) {
-            testedLoadCount[h] = limit + PAGE_SIZE;
+            testedLoadCount[h] = Math.min(limit + PAGE_SIZE, 30);
             loadMoreHourlyFromServer(h);
         } else {
-            testedLoadCount[h] = limit + PAGE_SIZE;
+            testedLoadCount[h] = Math.min(limit + PAGE_SIZE, 30);
             refreshHourCandidates(h);
         }
     }
