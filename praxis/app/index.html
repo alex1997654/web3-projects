@@ -14191,7 +14191,7 @@
                 panel.innerHTML = html;
             })
             .catch(err => {
-                panel.innerHTML = `<div style="text-align:center;padding:12px;color:var(--text-secondary);font-size:11px">Error: ${err.message}</div>`;
+                panel.innerHTML = `<div style="text-align:center;padding:12px;color:var(--text-secondary);font-size:11px;font-style:italic">${/HTTP 404/.test(String(err && err.message)) ? 'No trades recorded for ' + stageLabel : 'Error: ' + err.message}</div>`;
             });
     }
 

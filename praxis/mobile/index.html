@@ -9942,7 +9942,7 @@
                 panel.innerHTML = html;
             })
             .catch(err => {
-                panel.innerHTML = `<div class="hc-event-empty">Error: ${err.message}</div>`;
+                panel.innerHTML = `<div class="hc-event-empty">${/HTTP 404/.test(String(err && err.message)) ? 'No trades recorded for ' + stageLabel : 'Error: ' + err.message}</div>`;
             });
     }
 
@@ -11245,7 +11245,7 @@
                 renderEventLog(candidateId);
             })
             .catch(err => {
-                panel.innerHTML = `<div class="hc-event-empty">Error: ${err.message}</div>`;
+                panel.innerHTML = `<div class="hc-event-empty">${/HTTP 404/.test(String(err && err.message)) ? 'No trades recorded for ' + stageLabel : 'Error: ' + err.message}</div>`;
             });
     }
 
@@ -11307,7 +11307,7 @@
                 panel.scrollTop = panel.scrollHeight;
             })
             .catch(err => {
-                panel.innerHTML = `<div class="hc-event-empty">Error: ${err.message}</div>`;
+                panel.innerHTML = `<div class="hc-event-empty">${/HTTP 404/.test(String(err && err.message)) ? 'No trades recorded for ' + stageLabel : 'Error: ' + err.message}</div>`;
             });
     }
 
