@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <!-- frozen copy: data shim loads before everything else -->
     <script src="sql-wasm.js"></script>
-    <script>window.__DSH_DB_REV="c09ea484b1";</script>
+    <script>window.__DSH_DB_REV="1dcf934e6b";</script>
     
     <script src="shim.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -3859,6 +3859,7 @@
             const cnt = document.getElementById('stratPositionCount');
             window.TuiPosCharts.mount({ cellH: 14, toggleHost: cnt ? cnt.parentElement : null });
         }
+        function c404(rk, kind) { window.__dsMissing = (window.__dsMissing || {}); window.__dsMissing[rk + ':' + kind] = true; }
         renderStrategyDetail(rank);
 
         // Fetch signals + completed positions on demand for this rank. Seat
@@ -3904,9 +3905,11 @@
             // sticky rank the fresh-only `engines` map no longer holds.
             if (!isKingSeatRank(rank)) reqs.push(fetch(`/dsh/strategy/${rank}/positions${qs}`));
             const resps = await Promise.all(reqs);
-            const dbSignals = await resps[0].json();
-            const dbCompleted = await resps[1].json();
-            const dbPositions = (!isKingSeatRank(rank) && resps[2]) ? await resps[2].json() : [];
+            // Frozen snapshot: an unrecorded strategy must degrade to a
+            // clean empty state, not throw on a 404 body and spin forever.
+            const dbSignals = resps[0].ok ? await resps[0].json() : (c404(rank, 'signals'), []);
+            const dbCompleted = resps[1].ok ? await resps[1].json() : (c404(rank, 'completed'), []);
+            const dbPositions = (!isKingSeatRank(rank) && resps[2]) ? (resps[2].ok ? await resps[2].json() : []) : [];
 
             if (currentPage === 'strategy' && selectedCandidate === rank) {
                 const c = ensureCandidate(rank);
@@ -10234,7 +10237,8 @@
         if (window.TuiPosCharts) window.TuiPosCharts.syncSignals(c.signals);
         const container = document.getElementById('stratSignalsList');
         if (c.signals.length === 0) {
-            container.innerHTML = '<div class="empty-state"><div>Waiting for signals...</div></div>';
+            var __miss = window.__dsMissing && window.__dsMissing[rank + ':signals'];
+            container.innerHTML = '<div class="empty-state"><div>' + (__miss ? 'No signals recorded in this snapshot' : 'Waiting for signals...') + '</div></div>';
             document.getElementById('stratSignalCount').textContent = '0';
             return;
         }
