@@ -45,6 +45,13 @@
     figure.shot figcaption { font-family: var(--mono); font-size: .78rem; color: var(--muted); padding: .6rem .1rem 0; line-height: 1.5; }
     .app-frame { width: 100%; height: 960px; margin-top: .3rem; background: #0a0e14; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .app-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .desktop-note { display: none; border: 1px dashed var(--border); border-radius: 10px; background: var(--panel); padding: .9rem 1.1rem; margin: .3rem 0 0; color: var(--muted); font-size: .92rem; text-align: center; }
+    .desktop-note b { color: var(--text); font-weight: 600; }
+    @media (max-width: 600px) {
+      .app-frame { display: none; }
+      .desktop-note { display: block; }
+      .phone-demo { margin: 2.2rem 0 .6rem; overflow: hidden; }
+    }
     .phone-demo { display: flex; justify-content: center; margin: 3.4rem 0 1rem; }
     .ip18 { position: relative; width: 434px; height: 906px; border-radius: 72px; background: linear-gradient(145deg, #4a4f57 0%, #22262c 18%, #3d4249 45%, #171a1f 72%, #383d44 100%); box-shadow: inset 0 2px 3px rgba(255,255,255,.16), inset 0 -2px 4px rgba(0,0,0,.5), 0 30px 70px rgba(0,0,0,.55); }
     .ip18-glass { position: absolute; inset: 7px; border-radius: 72px; background: #000; overflow: hidden; }
@@ -118,6 +125,10 @@
       <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the tuning database. The phone gets the same data on the same surfaces, nothing stripped down. What follows are the real interfaces, running here on a frozen snapshot of the live system: click through them, every control works, and nothing connects anywhere. Only wallet addresses are shortened and balances masked.</p>
     </div>
 
+    </div>
+
+    <div class="wrap">
+      <div class="desktop-note">To view the <b>desktop dashboard</b>, please open this page on a desktop/PC.</div>
     </div>
 
     <div class="app-frame">
@@ -215,6 +226,27 @@
     });
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    const ip18 = document.querySelector('.ip18');
+    const phoneHost = document.querySelector('.phone-demo');
+    function fitPhone() {
+      if (!ip18 || !phoneHost) return;
+      const vw = document.documentElement.clientWidth;
+      const need = 434 + 16;
+      if (vw < need) {
+        const s = (vw - 20) / 434;
+        ip18.style.transform = 'scale(' + s + ')';
+        ip18.style.transformOrigin = 'top center';
+        phoneHost.style.height = (906 * s + 24) + 'px';
+        phoneHost.style.alignItems = 'flex-start';
+      } else {
+        ip18.style.transform = '';
+        phoneHost.style.height = '';
+        phoneHost.style.alignItems = '';
+      }
+    }
+    window.addEventListener('resize', fitPhone);
+    fitPhone();
 
   </script>
 </body>
