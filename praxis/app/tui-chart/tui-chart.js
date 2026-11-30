@@ -518,7 +518,7 @@
      * feedTrade, face, setFace }.
      * ================================================================== */
 
-    var POS_TF = 3; // 1m candles for the frozen copy (1s windows are too large to snapshot)
+    var POS_TF = 0; // 1s candles: recorded for the visible set; deep tail falls back to 1m
     var POS_MIN_COLS = 18; // TUI fits_chart: width-2 >= GUTTER_W+10
     var POS_MIN_ROWS = 9;  // TUI fits_chart: height-2 >= 7
 
@@ -594,8 +594,18 @@
             posStatus(c, '');
             posSchedule(c);
         }).catch(function (e) {
+            var msg = String(e && e.message ? e.message : e);
+            if (tfIdx <= 2 && /404/.test(msg)) {
+                // seconds-resolution klines are not in the snapshot for this
+                // mint: fall back to the 1m window so the card still charts.
+                if (c.chart && c.chart.tf_index() !== 3) {
+                    c.chart.set_tf(3);
+                    posSchedule(c);
+                }
+                return posFetchKlines(c, 3);
+            }
             // No fallback: surface the failure, keep whatever is loaded.
-            posStatus(c, 'klines failed: ' + (e && e.message ? e.message : e));
+            posStatus(c, 'klines failed: ' + msg);
         });
     }
 
