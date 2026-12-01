@@ -120,9 +120,9 @@
 
       <div id="praxis">
         <div class="wrap">
-          <p class="p-kicker">What it is</p>
-          <h3>Praxis trades Solana on its own, end to end.</h3>
-          <p class="p-lede">It ingests the chain in real time over a Geyser gRPC feed, decodes protocol events, and keeps a live picture of every market it cares about. A GPU-resident decision kernel scores thousands of strategy seats per second against that picture. Seats that earn keep trading real capital; seats that drain get closed.</p>
+          <p class="p-kicker">Flagship project</p>
+          <h3>Praxis — the trading system I built and run on Solana, end to end.</h3>
+          <p class="p-lede">It ingests the chain in real time over a Geyser gRPC feed, decodes protocol events, and keeps a live picture of every market it cares about. A GPU-resident decision kernel scores thousands of strategy seats per second against that picture. Seats that earn keep trading real capital; seats that drain get closed. What runs below on this page is the real interface, on a frozen snapshot of the live data.</p>
           <p class="p-lede">Execution runs through a tiered wallet system. Hot wallets trade, relay wallets stage funds, a cold vault holds the reserve. Rotation moves keys between tiers on a schedule, transfers sweep SOL between them automatically, and every leg is on the dashboard. Around all of it, a closed tuning loop studies live results and publishes new parameters to the running system. The kernel is the same code in backtest and live, so what was tuned is what trades.</p>
           <div class="stats">
             <div class="stat"><b>~14k</b><span>live strategy seats scored</span></div>
@@ -131,17 +131,6 @@
             <div class="stat"><b>965</b><span>wallets across three tiers</span></div>
             <div class="stat"><b>24/7</b><span>live since 2026</span></div>
           </div>
-        </div>
-
-        <div class="wrap p-reveal" id="map" style="margin-top:2.8rem">
-          <div class="sec-head">
-            <h3>System map</h3>
-            <p>One path from chain to execution. Geyser feed on the left, execution on the right, persistence and the optimizer underneath.</p>
-          </div>
-          <figure class="shot">
-            <img src="praxis/shots/architecture.webp?v=2" alt="Praxis architecture diagram: Geyser ingestion into Redis and TimescaleDB, the live engine evaluating strategy seats, tiered wallet execution, and the tuning loop closing back into the engine." loading="lazy">
-            <figcaption>Every box is a live service. The optimizer closes the loop against the same kernel the live seats run.</figcaption>
-          </figure>
         </div>
 
         <div class="p-reveal" id="dashboard">
@@ -187,6 +176,18 @@
             </div>
           </div>
         </div>
+
+        <div class="wrap p-reveal" id="map" style="margin-top:2.8rem">
+          <div class="sec-head">
+            <h3>System map</h3>
+            <p>One path from chain to execution. Geyser feed on the left, execution on the right, persistence and the optimizer underneath.</p>
+          </div>
+          <figure class="shot">
+            <img src="praxis/shots/architecture.webp?v=2" alt="Praxis architecture diagram: Geyser ingestion into Redis and TimescaleDB, the live engine evaluating strategy seats, tiered wallet execution, and the tuning loop closing back into the engine." loading="lazy">
+            <figcaption>Every box is a live service. The optimizer closes the loop against the same kernel the live seats run.</figcaption>
+          </figure>
+        </div>
+
 
         <div class="wrap p-reveal" id="log" style="margin-top:2.8rem">
           <div class="sec-head">
