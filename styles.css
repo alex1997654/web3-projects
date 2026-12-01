@@ -87,6 +87,8 @@ h1 {
 .dot.on { background: var(--ok); box-shadow: 0 0 8px rgba(20,241,149,.8); }
 
 main { max-width: 52rem; margin: 0 auto; padding: 0 2rem 4rem; }
+html { overflow-x: clip; }
+body { overflow-x: clip; }
 section { margin-bottom: 4.5rem; }
 
 .sec-head { margin-bottom: 2rem; }
