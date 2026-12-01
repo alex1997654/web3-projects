@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alessandro — Blockchain, AI/ML and Web Developer</title>
-  <meta name="description" content="Praxis, an automated trading system for Solana built and operated by one person. Real-time Geyser ingestion, GPU-resident strategy evaluation, tiered wallets, and a closed tuning loop — with the live dashboard embedded as a frozen snapshot.">
+  <title>Alessandro — Software Engineer</title>
+  <meta name="description" content="I design and build production-ready software where low latency and high throughput are core requirements. This portfolio presents one such system in detail: an automated trading platform for Solana, with its live dashboards embedded as frozen snapshots.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a0e14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%2314f195'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,8 +88,8 @@
     <canvas id="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-inner">
       <p class="kicker reveal">Portfolio</p>
-      <h1 class="reveal">Hello, I'm Alessandro.</h1>
-      <p class="lede reveal">I'm a blockchain, AI/ML and web developer. I build trading systems and on-chain programs, train the models that drive them, and ship the interfaces that make them legible.</p>
+      <h1 class="reveal">Hello, I am Alessandro.</h1>
+      <p class="lede reveal">I am a software engineer. My work is building production-ready systems in the low-latency, high-throughput domain: software that has to run correctly, continuously, and under load. Blockchain infrastructure, machine-learning pipelines and web interfaces are the areas this work most often touches. One such project is presented below.</p>
     </div>
   </header>
 
@@ -99,8 +99,8 @@
         <h2>About <span class="count">01</span></h2>
       </div>
       <div class="about-body reveal">
-        <p>I work at the systems level. The math gets worked out on paper before it becomes Rust. Backtest and live run the same kernel code. Anything that can be tested in CI is; anything that can be observed is on a dashboard.</p>
-        <p>The project below is the public side of that work: a live trading system on Solana, with its dashboards embedded on this page as frozen snapshots of the real thing.</p>
+        <p>My approach is systems-oriented. Requirements are specified precisely; the mathematics is settled on paper before it becomes code; and the same code paths run in testing and in production, so behaviour that was verified is the behaviour that runs. Where a property can be covered by automated tests it is, and where a system can be observed it is instrumented end to end.</p>
+        <p>The project below is an example of this approach in production: an automated trading system operating on Solana. Its desktop and mobile dashboards are embedded on this page as frozen snapshots of the running system, with wallet identifiers and balances masked.</p>
         <ul class="tags about-stack">
           <li>Rust</li><li>Solana</li><li>Anchor</li><li>Python</li><li>TypeScript</li><li>Machine learning</li><li>Yellowstone gRPC</li><li>Redis</li><li>TimescaleDB</li>
         </ul>
@@ -115,15 +115,15 @@
     <section id="projects">
       <div class="sec-head reveal">
         <h2>Projects <span class="count">01</span></h2>
-        <p class="muted">The live system, embedded below: the desktop dashboard and the phone app are frozen copies of the real UI on a point-in-time data snapshot.</p>
+        <p class="muted">The project is presented through its own interfaces: the desktop dashboard and the mobile application, embedded below as frozen copies of the live system on a point-in-time data snapshot.</p>
       </div>
 
       <div id="praxis">
         <div class="wrap">
-          <p class="p-kicker">Flagship project</p>
-          <h3>Praxis — the trading system I built and run on Solana, end to end.</h3>
-          <p class="p-lede">It ingests the chain in real time over a Geyser gRPC feed, decodes protocol events, and keeps a live picture of every market it cares about. A GPU-resident decision kernel scores thousands of strategy seats per second against that picture. Seats that earn keep trading real capital; seats that drain get closed. What runs below on this page is the real interface, on a frozen snapshot of the live data.</p>
-          <p class="p-lede">Execution runs through a tiered wallet system. Hot wallets trade, relay wallets stage funds, a cold vault holds the reserve. Rotation moves keys between tiers on a schedule, transfers sweep SOL between them automatically, and every leg is on the dashboard. Around all of it, a closed tuning loop studies live results and publishes new parameters to the running system. The kernel is the same code in backtest and live, so what was tuned is what trades.</p>
+          <p class="p-kicker">Project</p>
+          <h3>Praxis, an automated trading system for Solana.</h3>
+          <p class="p-lede">Praxis is one of my production systems, and the example this portfolio presents in depth. It ingests the chain in real time over a Geyser gRPC feed, decodes protocol events, and maintains a live model of every market it tracks. A GPU-resident decision kernel evaluates thousands of strategy seats per second against that model; seats that meet their performance criteria continue to trade, and seats that do not are retired.</p>
+          <p class="p-lede">Execution is organised around a tiered wallet system: hot wallets trade, relay wallets stage funds, and a cold vault holds the reserve. Key rotation moves wallets between tiers on a schedule, transfers between tiers are automated, and every leg is visible on the dashboard. A closed tuning loop studies live results and publishes updated parameters to the running system. The kernel is the same code in backtest and in production, so what was tuned is what runs. The interfaces embedded below present this system on a frozen snapshot of its data.</p>
           <div class="stats">
             <div class="stat"><b>~14k</b><span>live strategy seats scored</span></div>
             <div class="stat"><b>600+</b><span>transactions decoded per second</span></div>
@@ -136,8 +136,8 @@
         <div class="p-reveal" id="dashboard">
           <div class="wrap">
             <div class="sec-head">
-              <h3>The dashboard, live on this page</h3>
-              <p>The whole system is operable from a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the wallet tiers. What runs here is the real interface on a frozen snapshot — wallets and balances are masked, and the clock is pinned to the snapshot moment.</p>
+              <h3>The dashboards, embedded on this page</h3>
+              <p>Operational access to the system is provided through a browser: live seats, open positions with their own charts, the draining watch, GPU telemetry, and the wallet tiers. The versions embedded here are the production interface running on a frozen snapshot — wallet identifiers and balances are masked, and the clock is pinned to the moment the snapshot was taken.</p>
             </div>
             <div class="desktop-note">To view the <b>desktop dashboard</b>, please open this page on a desktop/PC.</div>
           </div>
@@ -234,7 +234,7 @@
       <div class="sec-head reveal">
         <h2>Contact <span class="count">01</span></h2>
       </div>
-      <p class="reveal">Freelance blockchain, AI/ML and web work, remote. Programs, models, dashboards, or the awkward parts in between.</p>
+      <p class="reveal">I take on freelance and contract work in blockchain infrastructure, machine-learning pipelines, and web engineering, remotely. Programs, models, dashboards, and the integration work between them.</p>
       <p class="reveal contact-links">
         GitHub: <a href="https://github.com/alex1997654">github.com/alex1997654</a>
         <!-- Add when known:
@@ -246,7 +246,7 @@
   </main>
 
   <footer>
-    <span class="muted">Hand-written HTML, CSS and a little JavaScript. No framework, no build step, no tracking. The devnet badge at the top is a real devnet balance check.</span>
+    <span class="muted">This page is hand-written HTML, CSS and JavaScript — no framework, no build step, no tracking. The status badge in the About section reflects a real devnet balance.</span>
   </footer>
 
   <script src="main.js?v=9"></script>
